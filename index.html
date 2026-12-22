@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bairro — o mercado do seu bairro, na sua porta</title>
+<meta name="description" content="Compre de mercearias, hortifrútis, padarias e açougues do seu bairro. Entrega rápida, preço de vizinho. Lojistas pagam só 5% + R$ 2 por pedido.">
+<meta name="theme-color" content="#0B8A4B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bairro">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B8A4B'/%3E%3Cpath d='M14 31 32 16l18 15v17a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z' fill='%23fff'/%3E%3Ccircle cx='32' cy='37' r='6' fill='%23FF6B1A'/%3E%3C/svg%3E">
+<style>
+:root{
+  --g:#0B8A4B;--g2:#076B39;--g3:#054D29;--gl:#E8F6EE;--gll:#F3FAF6;
+  --o:#FF6B1A;--o2:#E85A0C;--ol:#FFF1E8;
+  --ink:#13201A;--ink2:#2B3A33;--mut:#66726C;--mut2:#94A09A;
+  --line:#E4E9E6;--bg:#F5F7F6;--card:#fff;
+  --red:#DC2626;--blue:#2563EB;--yel:#F5B301;
+  --r:14px;--r2:10px;
+  --sh:0 1px 2px rgba(16,32,24,.05),0 6px 20px rgba(16,32,24,.06);
+  --sh2:0 10px 40px rgba(16,32,24,.18);
+  --hdr:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hide{display:none!important}
+.muted{color:var(--mut)}
+.small{font-size:13px}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== topo ===== */
+.topbar{background:var(--g3);color:#D5EEDF;font-size:12.5px}
+.topbar .wrap{display:flex;gap:22px;align-items:center;height:32px;overflow:hidden;white-space:nowrap}
+.topbar b{color:#fff;font-weight:600}
+.topbar .sp{flex:1}
+.topbar a:hover{color:#fff}
+.hdr{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:18px;height:var(--hdr)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:23px;letter-spacing:-.6px;color:var(--g2);flex-shrink:0}
+.logo svg{width:36px;height:36px}
+.logo small{display:block;font-size:10.5px;font-weight:600;letter-spacing:0;color:var(--mut);margin-top:-3px}
+.addr-btn{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;max-width:210px;text-align:left;flex-shrink:0}
+.addr-btn:hover{background:var(--gll)}
+.addr-btn .ic{font-size:20px}
+.addr-btn span{display:block;font-size:11.5px;color:var(--mut);line-height:1.2}
+.addr-btn b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.search{flex:1;display:flex;align-items:center;background:var(--bg);border:1.5px solid transparent;border-radius:12px;height:46px;padding:0 6px 0 14px;transition:.15s}
+.search:focus-within{border-color:var(--g);background:#fff;box-shadow:0 0 0 4px var(--gl)}
+.search input{flex:1;border:0;background:none;outline:0;font-size:15px;height:100%;min-width:0}
+.search button{height:36px;padding:0 16px;border-radius:9px;background:var(--g);color:#fff;font-weight:600}
+.search button:hover{background:var(--g2)}
+.hact{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.hbtn{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14px;position:relative}
+.hbtn:hover{background:var(--gll)}
+.hbtn .ic{font-size:20px}
+.hbtn.sell{color:var(--o2)}
+.hbtn .dot{position:absolute;top:4px;right:6px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
+.cart-btn{background:var(--g);color:#fff;padding:0 16px;height:46px;border-radius:12px}
+.cart-btn:hover{background:var(--g2)}
+.cart-btn .cnt{background:#fff;color:var(--g2);border-radius:20px;font-size:12px;font-weight:800;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.menu{position:relative}
+.dropdown{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh2);min-width:230px;padding:8px;z-index:60}
+.dropdown .who{padding:10px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.dropdown .who b{display:block}
+.dropdown a,.dropdown button{display:flex;gap:10px;align-items:center;width:100%;padding:10px 12px;border-radius:9px;font-size:14px;text-align:left}
+.dropdown a:hover,.dropdown button:hover{background:var(--bg)}
+.catbar{background:#fff;border-bottom:1px solid var(--line)}
+.catbar .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;height:48px;align-items:center}
+.catbar .wrap::-webkit-scrollbar{display:none}
+.catbar a{white-space:nowrap;padding:7px 13px;border-radius:30px;font-size:14px;font-weight:500;color:var(--ink2);display:flex;gap:6px;align-items:center}
+.catbar a:hover{background:var(--bg)}
+.catbar a.on{background:var(--gl);color:var(--g2);font-weight:700}
+.demo-bar{background:#FFF8E1;color:#7A5B00;font-size:13px;text-align:center;padding:7px 12px;border-bottom:1px solid #F5E2A6}
+.demo-bar button{text-decoration:underline;font-weight:600}
+
+/* ===== geral ===== */
+main{min-height:60vh;padding-bottom:40px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sec-h h2{font-size:22px;letter-spacing:-.4px}
+.sec-h p{color:var(--mut);font-size:14px;margin-top:2px}
+.sec-h a{color:var(--g);font-weight:600;font-size:14px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:11px;font-weight:600;font-size:15px;transition:.15s;white-space:nowrap}
+.btn-p{background:var(--g);color:#fff}.btn-p:hover{background:var(--g2)}
+.btn-o{background:var(--o);color:#fff}.btn-o:hover{background:var(--o2)}
+.btn-l{background:#fff;border:1.5px solid var(--line);color:var(--ink)}.btn-l:hover{border-color:var(--g);color:var(--g2)}
+.btn-ghost{color:var(--g2)}.btn-ghost:hover{background:var(--gl)}
+.btn-red{background:#FEECEC;color:var(--red)}.btn-red:hover{background:#FCDADA}
+.btn-sm{height:36px;padding:0 14px;font-size:14px;border-radius:9px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:30px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:500;white-space:nowrap}
+.chip:hover{border-color:var(--g)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.empty{text-align:center;padding:60px 20px;color:var(--mut)}
+.empty .big{font-size:56px;margin-bottom:10px}
+.empty h3{color:var(--ink);margin-bottom:6px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:600;color:var(--ink2)}
+.field input,.field select,.field textarea{height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;outline:0;font-size:15px;width:100%}
+.field textarea{height:auto;min-height:80px;padding:10px 12px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px var(--gl)}
+.field .hint{font-size:12px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}
+
+/* ===== hero ===== */
+.hero{position:relative;margin-top:20px;border-radius:20px;overflow:hidden;height:300px;box-shadow:var(--sh)}
+.slide{position:absolute;inset:0;display:flex;align-items:center;padding:0 56px;opacity:0;transition:opacity .6s;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.slide .txt{max-width:520px;color:#fff;position:relative;z-index:2}
+.slide .tag{display:inline-block;background:rgba(255,255,255,.2);backdrop-filter:blur(4px);padding:5px 12px;border-radius:20px;font-size:12.5px;font-weight:700;letter-spacing:.3px;margin-bottom:14px}
+.slide h1{font-size:40px;line-height:1.08;letter-spacing:-1.2px;margin-bottom:12px}
+.slide p{font-size:16.5px;opacity:.92;margin-bottom:22px}
+.slide .art{position:absolute;right:50px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(3,92px);gap:14px;z-index:1}
+.slide .art span{width:92px;height:92px;border-radius:24px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:50px;backdrop-filter:blur(2px)}
+.slide .art span:nth-child(2n){transform:translateY(18px)}
+.dots{position:absolute;bottom:16px;left:56px;display:flex;gap:7px;z-index:3}
+.dots button{width:8px;height:8px;border-radius:5px;background:rgba(255,255,255,.5);transition:.2s}
+.dots button.on{width:26px;background:#fff}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.perk{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.perk .ic{width:42px;height:42px;border-radius:12px;background:var(--gl);display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.perk b{display:block;font-size:14px}
+.perk span{font-size:12.5px;color:var(--mut)}
+
+/* categorias */
+.cats{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px 12px;border-radius:var(--r);background:#fff;border:1px solid var(--line);transition:.15s;font-size:13.5px;font-weight:600;text-align:center}
+.cat:hover{transform:translateY(-2px);box-shadow:var(--sh);border-color:transparent}
+.cat .ci{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:30px}
+
+/* cards de produto */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.scroller{display:grid;grid-auto-flow:column;grid-auto-columns:190px;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.scroller>*{scroll-snap-align:start}
+.pc{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.pc:hover{box-shadow:var(--sh);border-color:transparent}
+.pc-img{position:relative;aspect-ratio:1/0.82;display:grid;place-items:center;width:100%;overflow:hidden}
+.pc-img .emo{font-size:62px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.12));transition:.2s}
+.pc:hover .pc-img .emo{transform:scale(1.08)}
+.pc-img img{width:100%;height:100%;object-fit:cover}
+.badge-off{position:absolute;top:10px;left:10px;background:var(--o);color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:7px}
+.badge-out{position:absolute;inset:0;background:rgba(255,255,255,.7);display:grid;place-items:center;font-weight:700;color:var(--mut)}
+.pc-body{padding:10px 12px 4px;flex:1;display:flex;flex-direction:column;gap:2px}
+.pc-price{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.pc-price b{font-size:18px;letter-spacing:-.3px}
+.pc-price s{font-size:12.5px;color:var(--mut2)}
+.pc-price .promo{color:var(--o2)}
+.pc-name{font-size:14px;font-weight:500;line-height:1.3;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.pc-name:hover{color:var(--g2)}
+.pc-unit{font-size:12.5px;color:var(--mut)}
+.pc-store{font-size:12px;color:var(--g2);font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-store:hover{text-decoration:underline}
+.pc-act{padding:8px 12px 12px}
+.btn-add{width:100%;height:38px;border-radius:10px;border:1.5px solid var(--g);color:var(--g2);font-weight:700;font-size:14px;transition:.15s}
+.btn-add:hover{background:var(--g);color:#fff}
+.btn-add:disabled{border-color:var(--line);color:var(--mut2);background:var(--bg);cursor:not-allowed}
+.step{display:flex;align-items:center;justify-content:space-between;height:38px;border-radius:10px;background:var(--g);color:#fff;overflow:hidden}
+.step button{width:40px;height:100%;font-size:20px;font-weight:600;color:#fff}
+.step button:hover{background:rgba(0,0,0,.12)}
+.step b{font-size:15px}
+.step.sm{height:32px;width:104px}.step.sm button{width:32px;font-size:17px}
+
+/* lojas */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.sc{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;transition:.15s;position:relative}
+.sc:hover{box-shadow:var(--sh);border-color:transparent}
+.slogo{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:32px;flex-shrink:0;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.sc .info{min-width:0;flex:1}
+.sc b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .m1{font-size:13px;color:var(--mut);margin-top:2px}
+.sc .m2{font-size:13px;color:var(--ink2);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap}
+.star{color:#E8A400;font-weight:700}
+.free{color:var(--g);font-weight:700}
+.sc.closed{opacity:.6}
+.sc .closed-tag{position:absolute;top:10px;right:10px;background:var(--bg);color:var(--mut);font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px}
+
+.cta-sell{margin-top:40px;border-radius:20px;background:linear-gradient(110deg,var(--ink) 0%,#1E3A2C 60%,var(--g2) 100%);color:#fff;padding:40px 48px;display:flex;align-items:center;gap:30px;overflow:hidden;position:relative}
+.cta-sell h2{font-size:30px;letter-spacing:-.8px;line-height:1.12;margin-bottom:8px}
+.cta-sell p{opacity:.85;font-size:15.5px;max-width:560px}
+.cta-sell .big{font-size:88px;font-weight:800;letter-spacing:-4px;color:var(--o);line-height:1}
+.cta-sell .big small{font-size:16px;letter-spacing:0;color:#fff;display:block;font-weight:600;opacity:.8}
+
+/* loja */
+.s-cover{height:180px;border-radius:0 0 20px 20px;position:relative;overflow:hidden}
+.s-cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 30%,rgba(255,255,255,.25),transparent 50%)}
+.s-cover .pat{position:absolute;right:30px;bottom:-10px;font-size:150px;opacity:.22;transform:rotate(-12deg)}
+.s-head{display:flex;gap:20px;align-items:flex-end;margin-top:-46px;position:relative;z-index:2;padding:0 10px}
+.s-head .slogo{width:110px;height:110px;font-size:54px;border-width:5px;box-shadow:var(--sh)}
+.s-head h1{font-size:28px;letter-spacing:-.7px}
+.s-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px;font-size:14px;color:var(--ink2)}
+.s-info{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.s-info div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.s-info span{font-size:12px;color:var(--mut);display:block}
+.s-info b{font-size:15px}
+.s-tabs{position:sticky;top:var(--hdr);z-index:20;background:var(--bg);padding:12px 0;margin-top:18px;display:flex;gap:12px;align-items:center}
+.s-tabs .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:1}
+.s-tabs .chips::-webkit-scrollbar{display:none}
+.s-search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:0 14px;height:40px;width:260px}
+.s-search input{border:0;outline:0;flex:1;min-width:0;background:none}
+.s-sec h3{font-size:19px;margin:22px 0 12px;letter-spacing:-.3px}
+.alert{padding:12px 16px;border-radius:12px;font-size:14px;display:flex;gap:10px;align-items:center}
+.alert.warn{background:#FFF6E0;color:#7A5300;border:1px solid #F7DFA0}
+.alert.info{background:var(--gl);color:var(--g3);border:1px solid #C6E8D4}
+.alert.err{background:#FEECEC;color:#8F1D1D;border:1px solid #F8C9C9}
+
+/* drawer + modal */
+.ovl{position:fixed;inset:0;background:rgba(10,20,15,.45);z-index:90;opacity:0;pointer-events:none;transition:.2s}
+.ovl.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:430px;max-width:100%;background:#fff;z-index:91;transform:translateX(100%);transition:transform .28s cubic-bezier(.3,.7,.3,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dr-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dr-h h3{font-size:19px}
+.x{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:var(--mut)}
+.x:hover{background:var(--bg);color:var(--ink)}
+.dr-b{flex:1;overflow-y:auto;padding:6px 20px 20px}
+.dr-f{border-top:1px solid var(--line);padding:16px 20px calc(16px + env(safe-area-inset-bottom))}
+.cg{border:1px solid var(--line);border-radius:14px;margin-top:14px;overflow:hidden}
+.cg-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--gll);border-bottom:1px solid var(--line)}
+.cg-h .slogo{width:36px;height:36px;font-size:18px;border-width:2px}
+.cg-h b{font-size:14.5px}
+.ci-row{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ci-row:last-child{border-bottom:0}
+.ci-th{width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font-size:28px;flex-shrink:0;overflow:hidden}
+.ci-th img{width:100%;height:100%;object-fit:cover}
+.ci-row .nm{font-size:14px;line-height:1.3}
+.ci-row .pr{font-size:14px;font-weight:700;margin-top:3px}
+.cg-t{padding:10px 14px;font-size:13.5px;background:#fff}
+.cg-t .ln{display:flex;justify-content:space-between;padding:2px 0}
+.tot{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;color:var(--ink2)}
+.tot.big{font-size:19px;font-weight:800;color:var(--ink);padding-top:8px}
+.modal-w{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;pointer-events:none}
+.modal{background:#fff;border-radius:20px;width:100%;max-width:520px;max-height:calc(100vh - 40px);overflow-y:auto;box-shadow:var(--sh2);pointer-events:auto;transform:translateY(16px) scale(.98);opacity:0;transition:.22s;position:relative}
+.modal.on{transform:none;opacity:1}
+.modal.wide{max-width:820px}
+.modal .x{position:absolute;top:12px;right:12px;background:#fff;z-index:3}
+.m-b{padding:24px}
+.m-b h3{font-size:21px;letter-spacing:-.4px;margin-bottom:4px}
+.pm{display:grid;grid-template-columns:1fr 1fr}
+.pm-img{display:grid;place-items:center;min-height:340px;font-size:140px;position:relative;overflow:hidden}
+.pm-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pm-b{padding:28px 24px;display:flex;flex-direction:column}
+.pm-b h2{font-size:22px;letter-spacing:-.4px;line-height:1.2;margin:6px 0}
+.pm-price{display:flex;align-items:baseline;gap:10px;margin:12px 0}
+.pm-price b{font-size:28px;letter-spacing:-.6px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-size:14.5px;font-weight:500;z-index:120;opacity:0;transition:.25s;box-shadow:var(--sh2);display:flex;gap:10px;align-items:center;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* checkout / pedidos */
+.co{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start;margin-top:24px}
+.co h1{font-size:26px;letter-spacing:-.6px}
+.co .card h3{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.co .card h3 .n{width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:13px}
+.co .card+.card{margin-top:16px}
+.opt{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;margin-bottom:10px;transition:.15s}
+.opt:hover{border-color:var(--mut2)}
+.opt.on{border-color:var(--g);background:var(--gll)}
+.opt input{accent-color:var(--g);width:18px;height:18px}
+.opt .ic{font-size:24px}
+.opt b{display:block;font-size:14.5px}
+.opt span{font-size:12.5px;color:var(--mut)}
+.sticky{position:sticky;top:calc(var(--hdr) + 16px)}
+.ord{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
+.ord-h{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ord-h .slogo{width:44px;height:44px;font-size:22px;border-width:2px}
+.ord-b{padding:14px 18px}
+.tl{display:flex;margin:6px 0 18px}
+.tl div{flex:1;text-align:center;font-size:11.5px;color:var(--mut2);position:relative;padding-top:24px;font-weight:600}
+.tl div::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--line);z-index:2;box-shadow:0 0 0 3px #fff}
+.tl div::after{content:"";position:absolute;top:12px;left:-50%;width:100%;height:3px;background:var(--line);z-index:1}
+.tl div:first-child::after{display:none}
+.tl div.done{color:var(--g2)}
+.tl div.done::before,.tl div.done::after{background:var(--g)}
+.tl div.cur::before{box-shadow:0 0 0 5px var(--gl)}
+.items{font-size:14px}
+.items div{display:flex;justify-content:space-between;padding:3px 0;gap:12px}
+.stars{display:flex;gap:4px;font-size:26px}
+.stars button{color:#D5DAD7;transition:.1s}
+.stars button.on{color:#F5B301}
+
+/* painel */
+.pn{display:grid;grid-template-columns:240px 1fr;gap:24px;margin-top:24px;align-items:start}
+.pn-nav{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;position:sticky;top:calc(var(--hdr) + 16px)}
+.pn-nav .st{display:flex;gap:10px;align-items:center;padding:10px 10px 14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.pn-nav .st .slogo{width:42px;height:42px;font-size:21px;border-width:2px}
+.pn-nav .st b{font-size:14px;display:block;line-height:1.2}
+.pn-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:14.5px;font-weight:500;color:var(--ink2)}
+.pn-nav a:hover{background:var(--bg)}
+.pn-nav a.on{background:var(--gl);color:var(--g2);font-weight:700}
+.pn-nav a .cnt{margin-left:auto;background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:1px 7px}
+.pn h1{font-size:24px;letter-spacing:-.5px;margin-bottom:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.kpi span{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.kpi b{display:block;font-size:24px;letter-spacing:-.6px;margin-top:4px}
+.kpi small{font-size:12px;color:var(--mut)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars .b i{display:block;width:100%;max-width:46px;background:linear-gradient(180deg,#22B36A,var(--g));border-radius:7px 7px 3px 3px;min-height:3px;position:relative}
+.bars .b i:hover::after{content:attr(data-v);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:11.5px;font-style:normal;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.bars .b span{font-size:11.5px;color:var(--mut)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:right}
+.tbl-w{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow-x:auto}
+.pth{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-size:22px;overflow:hidden}
+.pth img{width:100%;height:100%;object-fit:cover}
+.sw{position:relative;width:44px;height:24px;flex-shrink:0;display:inline-block}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#CBD3CF;border-radius:20px;transition:.2s;cursor:pointer}
+.sw span::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+span{background:var(--g)}
+.sw input:checked+span::before{transform:translateX(20px)}
+.po{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:12px}
+.po.new{border-color:#93C5FD;box-shadow:0 0 0 3px #EFF6FF}
+.emoji-pick{display:flex;flex-wrap:wrap;gap:6px}
+.emoji-pick button{width:40px;height:40px;border-radius:9px;border:1.5px solid var(--line);font-size:21px}
+.emoji-pick button.on{border-color:var(--g);background:var(--gl)}
+
+/* landing vendedor */
+.sl-hero{background:linear-gradient(120deg,var(--g3),var(--g) 70%,#22A866);color:#fff;border-radius:0 0 28px 28px;padding:56px 0 64px;position:relative;overflow:hidden}
+.sl-hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.sl-hero h1{font-size:46px;line-height:1.05;letter-spacing:-1.6px;margin:14px 0}
+.sl-hero h1 em{font-style:normal;color:#FFD9C2}
+.sl-hero p{font-size:17px;opacity:.9;max-width:520px}
+.sl-hero ul{list-style:none;margin:22px 0 26px;display:grid;gap:9px}
+.sl-hero li{display:flex;gap:10px;align-items:center;font-weight:500}
+.sl-hero li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0}
+.sim{background:#fff;color:var(--ink);border-radius:20px;padding:26px;box-shadow:var(--sh2)}
+.sim h3{font-size:18px;margin-bottom:4px}
+.sim input[type=range]{width:100%;accent-color:var(--g);margin:14px 0 6px}
+.sim .val{font-size:30px;font-weight:800;letter-spacing:-1px}
+.sim .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.sim .cmp div{border-radius:14px;padding:14px;background:var(--bg)}
+.sim .cmp div.us{background:var(--gl);outline:2px solid var(--g)}
+.sim .cmp span{font-size:12.5px;color:var(--mut);display:block}
+.sim .cmp b{font-size:20px;letter-spacing:-.5px}
+.sim .save{margin-top:14px;background:var(--ol);color:var(--o2);border-radius:12px;padding:12px 14px;font-weight:700;text-align:center}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.steps3 .card{position:relative;padding-top:26px}
+.steps3 .num{width:38px;height:38px;border-radius:12px;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.steps3 h3{font-size:17px;margin-bottom:6px}
+.price-box{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price-box .card{text-align:center}
+.price-box .card b{font-size:40px;letter-spacing:-1.5px;color:var(--g2);display:block}
+
+/* auth */
+.auth{max-width:440px;margin:40px auto}
+.tabs2{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:20px}
+.tabs2 button{height:40px;border-radius:9px;font-weight:600;color:var(--mut)}
+.tabs2 button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.demo-acc{display:grid;gap:8px;margin-top:16px}
+.demo-acc button{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--line);border-radius:10px;padding:10px 12px;text-align:left;font-size:13.5px}
+.demo-acc button:hover{border-color:var(--g);background:var(--gll)}
+
+/* rodapé */
+footer{background:#fff;border-top:1px solid var(--line);margin-top:50px;padding:40px 0 24px;font-size:14px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.ft h4{font-size:14px;margin-bottom:12px}
+.ft a{display:block;color:var(--mut);padding:4px 0}
+.ft a:hover{color:var(--g2)}
+.ft-b{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+.paybadges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.paybadges span{border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;color:var(--ink2)}
+
+/* nav inferior (mobile) */
+.bnav{display:none}
+
+/* ===== responsivo ===== */
+@media (max-width:1080px){
+  .cats{grid-template-columns:repeat(4,1fr)}
+  .perks{grid-template-columns:repeat(2,1fr)}
+  .slide .art{display:none}
+  .co{grid-template-columns:1fr}
+  .sticky{position:static}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .s-info{grid-template-columns:repeat(2,1fr)}
+  .addr-btn{display:none}
+}
+@media (max-width:860px){
+  :root{--hdr:60px}
+  .hdr .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:10px}
+  .logo{flex:1}
+  .search{order:3;flex-basis:100%;height:42px}
+  .hbtn.sell,.hbtn .lbl,.cart-btn{display:none}
+  .topbar .hide-m{display:none}
+  .pn{grid-template-columns:1fr}
+  .pn-nav{position:static;display:flex;overflow-x:auto;gap:4px;padding:6px}
+  .pn-nav .st{display:none}
+  .pn-nav a{white-space:nowrap}
+  .sl-hero .wrap{grid-template-columns:1fr}
+  .sl-hero h1{font-size:34px}
+  .steps3,.price-box{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr 1fr}
+  .pm{grid-template-columns:1fr}
+  .pm-img{min-height:220px;font-size:100px}
+  .cta-sell{flex-direction:column;align-items:flex-start;padding:30px 26px}
+  .s-tabs{flex-direction:column;align-items:stretch}
+  .s-search{width:100%}
+  main{padding-bottom:90px}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:70;padding-bottom:env(safe-area-inset-bottom)}
+  .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);padding:8px 0 7px;position:relative}
+  .bnav .ic{font-size:21px;line-height:1}
+  .bnav .on{color:var(--g2)}
+  .bnav .dot{position:absolute;top:3px;left:calc(50% + 6px);background:var(--o);color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+  .toast{bottom:84px}
+  footer{margin-bottom:60px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 14px}
+  .hero{height:auto;min-height:280px;border-radius:16px;margin-top:14px}
+  .slide{padding:28px 22px 44px;align-items:flex-start}
+  .slide h1{font-size:27px;letter-spacing:-.8px}
+  .slide p{font-size:14.5px;margin-bottom:16px}
+  .dots{left:22px}
+  .perks{grid-template-columns:1fr 1fr;gap:10px}
+  .perk{padding:10px;gap:9px}.perk .ic{width:34px;height:34px;font-size:17px}
+  .perk b{font-size:12.5px}.perk span{font-size:11px}
+  .cats{grid-template-columns:repeat(4,1fr);gap:8px}
+  .cat{padding:10px 2px 8px;font-size:11.5px}
+  .cat .ci{width:46px;height:46px;font-size:24px}
+  .pgrid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .scroller{grid-auto-columns:158px;gap:10px}
+  .pc-img .emo{font-size:50px}
+  .pc-body{padding:8px 10px 2px}.pc-act{padding:6px 10px 10px}
+  .pc-price b{font-size:16.5px}
+  .sec-h h2{font-size:19px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .s-cover{height:130px}
+  .s-head{flex-direction:column;align-items:flex-start;gap:10px;margin-top:-40px;padding:0}
+  .s-head .slogo{width:84px;height:84px;font-size:40px}
+  .s-head h1{font-size:23px}
+  .kpis{gap:10px}.kpi{padding:12px 14px}.kpi b{font-size:19px}
+  .po{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr}
+  .modal-w{padding:0;align-items:end}
+  .modal{border-radius:20px 20px 0 0;max-height:92vh}
+  .cta-sell h2{font-size:24px}.cta-sell .big{font-size:64px}
+  .topbar .wrap{justify-content:center}
+}
+.inst{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:110;background:#fff;border:1px solid var(--line);box-shadow:var(--sh2);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;width:min(440px,calc(100% - 24px))}
+.inst img{width:44px;height:44px;border-radius:11px}
+.inst .x{background:none;border:0;font-size:22px;color:var(--mut,#888);cursor:pointer;padding:0 4px}
+@media (max-width:860px){.inst{bottom:calc(76px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>🛵 <b>Entrega no mesmo dia</b> no seu bairro</span>
+  <span class="hide-m">🏪 Compre do comércio local</span>
+  <span class="hide-m">💚 Lojistas pagam só <b id="tbFee">5%</b></span>
+  <span class="sp"></span>
+  <a href="#/vender" class="hide-m">Seja um lojista parceiro →</a>
+</div></div>
+
+<header class="hdr"><div class="wrap">
+  <a href="#/" class="logo" aria-label="Início">
+    <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0B8A4B"/><path d="M14 31 32 16l18 15v17a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z" fill="#fff"/><circle cx="32" cy="37" r="6" fill="#FF6B1A"/></svg>
+    <div><span class="brand">Bairro</span><small>o mercado do seu bairro</small></div>
+  </a>
+  <button class="addr-btn" onclick="openAddress()"><span class="ic">📍</span><div><span>Entregar em</span><b id="addrLbl">Informe seu bairro</b></div></button>
+  <form class="search" onsubmit="event.preventDefault();doSearch(this.q.value)">
+    <span>🔎</span><input name="q" id="q" placeholder="Busque arroz, pão, picanha, lojas…" autocomplete="off" enterkeyhint="search">
+    <button type="submit">Buscar</button>
+  </form>
+  <div class="hact" id="hact"></div>
+</div></header>
+
+<nav class="catbar"><div class="wrap" id="catbar"></div></nav>
+<div class="demo-bar" id="demoBar">🧪 <b>Modo demonstração</b> — os dados ficam salvos só neste navegador. <button onclick="resetDemo()">Restaurar dados de exemplo</button></div>
+
+<main id="app"></main>
+
+<footer><div class="wrap">
+  <div class="ft">
+    <div>
+      <a href="#/" class="logo" style="padding:0"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0B8A4B"/><path d="M14 31 32 16l18 15v17a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z" fill="#fff"/><circle cx="32" cy="37" r="6" fill="#FF6B1A"/></svg><span class="brand">Bairro</span></a>
+      <p class="muted" style="margin-top:10px;max-width:320px">O marketplace do comércio de bairro. Mercearias, hortifrútis, padarias e açougues perto de você, com entrega rápida e preço justo.</p>
+      <div class="paybadges"><span>Pix</span><span>Visa</span><span>Mastercard</span><span>Elo</span><span>Dinheiro</span></div>
+    </div>
+    <div><h4>Comprar</h4><a href="#/busca?cat=mercearia">Mercearia</a><a href="#/busca?cat=hortifruti">Hortifrúti</a><a href="#/busca?cat=padaria">Padaria</a><a href="#/busca?ofertas=1">Ofertas</a></div>
+    <div><h4>Vender</h4><a href="#/vender">Cadastre sua loja</a><a href="#/vender">Taxas e planos</a><a href="#/painel">Painel do lojista</a></div>
+    <div><h4>Ajuda</h4><a href="#/pedidos">Meus pedidos</a><a href="javascript:void(0)" onclick="toast('Central de ajuda em breve 💬')">Central de ajuda</a><a href="javascript:void(0)" onclick="toast('Termos de uso em breve')">Termos de uso</a><a href="javascript:void(0)" onclick="toast('Política de privacidade em breve')">Privacidade</a></div>
+  </div>
+  <div class="ft-b"><span>© <span id="yr"></span> <span class="brand">Bairro</span> · Feito para o comércio local</span><span>Compra segura · Seus dados protegidos (LGPD)</span></div>
+</div></footer>
+
+<nav class="bnav" id="bnav"></nav>
+
+<div class="ovl" id="ovl" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho"></aside>
+<div class="modal-w"><div class="modal" id="modal" role="dialog"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   BAIRRO — marketplace multivendedor de comércio local
+   v1 — modo demonstração (localStorage). Backend Supabase na v2.
+   ============================================================ */
+const APP = { name:'Bairro', tagline:'o mercado do seu bairro' };
+const DB_KEY='bairro_v1', CART_KEY='bairro_cart', SES_KEY='bairro_ses', ADDR_KEY='bairro_addr';
+
+const CATS=[
+  {id:'mercearia', name:'Mercearia',  e:'🛒', c:'#FFF3DC'},
+  {id:'hortifruti',name:'Hortifrúti', e:'🥬', c:'#E3F6E8'},
+  {id:'padaria',   name:'Padaria',    e:'🥖', c:'#FBEEDD'},
+  {id:'acougue',   name:'Açougue',    e:'🥩', c:'#FDE6E6'},
+  {id:'bebidas',   name:'Bebidas',    e:'🍷', c:'#F0E8FB'},
+  {id:'limpeza',   name:'Limpeza',    e:'🧽', c:'#E2F1FA'},
+  {id:'pet',       name:'Pet shop',   e:'🐾', c:'#FDECF3'},
+  {id:'farmacia',  name:'Farmácia',   e:'💊', c:'#E5F5F4'},
+];
+const catOf=id=>CATS.find(c=>c.id===id)||{id,name:id,e:'🏪',c:'#eee'};
+const ST={
+  novo:['Novo','#2563EB','#EFF6FF'], aceito:['Aceito','#7C3AED','#F5F0FF'],
+  preparando:['Em preparo','#B45309','#FFF6E5'], caminho:['Saiu para entrega','#0E7490','#E6F7FA'],
+  pronto:['Pronto p/ retirada','#0E7490','#E6F7FA'], entregue:['Entregue','#15803D','#E8F6EE'],
+  cancelado:['Cancelado','#B91C1C','#FEECEC']
+};
+const PAY={pix:'Pix',cartao_online:'Cartão de crédito',cartao_entrega:'Cartão na entrega',dinheiro:'Dinheiro'};
+const STORE_COLORS=['#F59E0B','#16A34A','#D97706','#DC2626','#7C3AED','#0284C7','#DB2777','#0D9488','#4F46E5','#65A30D'];
+const EMOJIS=['🛒','🥬','🥖','🥩','🍷','🧽','🐾','💊','🍎','🧀','🐟','🍗','🥚','☕','🍞','🥤','🧴','🌽','🍌','🍅','🥔','🧅','🥕','🍓','🍰','🥐','🍪','🍚','🫘','🥫','🍝','🧂','🥛','🍺','💧','🧻','🧼','🧺','🦴','🐶','🐱','📦'];
+
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=v=>{const n=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isNaN(n)?0:n};
+const num2=v=>{const s=String(v).trim();if(/^\d+(\.\d+)?$/.test(s))return parseFloat(s);return num(s)};
+const isUrl=u=>/^https?:\/\/\S+$/i.test(String(u||''));
+function tint(hex,a){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r+(255-r)*a);g=Math.round(g+(255-g)*a);b=Math.round(b+(255-b)*a);return `rgb(${r},${g},${b})`}
+const dayKey=d=>{d=new Date(d);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const fdate=d=>new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const ago=d=>{const m=Math.round((Date.now()-d)/60000);if(m<1)return'agora';if(m<60)return m+' min';const h=Math.round(m/60);if(h<24)return h+' h';return Math.round(h/24)+' d'};
+
+/* ---------- dados de exemplo ---------- */
+function seed(){
+  const users=[
+    {id:'u1',name:'Ana Paula',email:'cliente@bairro.app',pass:'123456',role:'cliente',phone:'(11) 98888-1234',
+     address:{rua:'Rua das Flores, 120',comp:'Apto 12',bairro:'Centro',cidade:'São Paulo',cep:'01001-000'}},
+    {id:'u2',name:'Lurdes Souza',email:'lojista@bairro.app',pass:'123456',role:'lojista',storeId:'s1'},
+    {id:'u0',name:'Administrador',email:'admin@bairro.app',pass:'123456',role:'admin'},
+  ];
+  // [id, nome, categoria, emoji, cor, nota, avaliações, prazo, taxa, grátis acima de, mínimo, bairro, descrição, produtos]
+  const S=[
+   ['s1','Mercearia Dona Lurdes','mercearia','🛒','#F59E0B',4.8,1243,'25–40',4.99,80,20,'Centro','A mercearia de confiança do bairro desde 1998. Tudo para a sua despensa com preço de vizinho.',[
+     ['Arroz Branco Tipo 1 5kg',27.9,24.9,'pacote 5kg','Grãos e cereais','🍚',40],
+     ['Feijão Carioca Tipo 1',8.49,0,'pacote 1kg','Grãos e cereais','🫘',55],
+     ['Café Torrado e Moído Tradicional',18.9,16.9,'pacote 500g','Matinais','☕',30],
+     ['Leite Integral UHT',5.49,4.99,'caixa 1L','Matinais','🥛',120],
+     ['Ovos Brancos Grandes',12.9,10.99,'dúzia','Matinais','🥚',25],
+     ['Açúcar Refinado',4.99,0,'pacote 1kg','Grãos e cereais','🍬',60],
+     ['Óleo de Soja',7.49,0,'garrafa 900ml','Mercearia','🫙',48],
+     ['Macarrão Espaguete nº 8',4.29,3.79,'pacote 500g','Mercearia','🍝',70],
+     ['Molho de Tomate Tradicional',2.99,0,'sachê 340g','Mercearia','🥫',90],
+     ['Farinha de Trigo Especial',5.29,0,'pacote 1kg','Mercearia','🌾',35],
+     ['Biscoito Recheado Chocolate',3.49,2.99,'pacote 130g','Biscoitos e snacks','🍪',80],
+     ['Sal Refinado Iodado',2.49,0,'pacote 1kg','Mercearia','🧂',50],
+   ]],
+   ['s2','Hortifrúti Verde Vida','hortifruti','🥬','#16A34A',4.9,987,'30–45',0,0,25,'Vila Nova','Frutas, verduras e legumes fresquinhos, direto do produtor para a sua mesa todos os dias.',[
+     ['Banana Prata',6.99,5.49,'kg','Frutas','🍌',60],
+     ['Maçã Gala',9.9,7.99,'kg','Frutas','🍎',45],
+     ['Morango Selecionado',9.9,7.9,'bandeja 250g','Frutas','🍓',20],
+     ['Laranja Pera',4.49,0,'kg','Frutas','🍊',80],
+     ['Abacate',8.99,0,'kg','Frutas','🥑',25],
+     ['Limão Tahiti',5.49,0,'kg','Frutas','🍋',40],
+     ['Tomate Italiano',8.9,0,'kg','Legumes','🍅',50],
+     ['Batata Inglesa',5.99,4.99,'kg','Legumes','🥔',70],
+     ['Cebola Nacional',4.99,0,'kg','Legumes','🧅',65],
+     ['Cenoura',4.79,0,'kg','Legumes','🥕',55],
+     ['Alface Crespa Hidropônica',3.5,0,'unidade','Verduras','🥬',30],
+     ['Brócolis Ninja',6.9,0,'unidade','Verduras','🥦',22],
+   ]],
+   ['s3','Padaria Pão Quente','padaria','🥖','#D97706',4.7,2210,'20–35',3.99,60,15,'Centro','Pão francês saindo a cada hora, bolos caseiros e frios selecionados.',[
+     ['Pão Francês',7.9,0,'10 unidades','Pães','🥖',200],
+     ['Pão de Forma Caseiro',14.9,0,'unidade 500g','Pães','🍞',18],
+     ['Croissant Manteiga',6.5,0,'unidade','Pães','🥐',30],
+     ['Pão de Queijo Mineiro',12.9,10.9,'10 unidades','Salgados','🧀',40],
+     ['Bolo de Cenoura com Chocolate',24.9,21.9,'unidade 800g','Doces e bolos','🍰',8],
+     ['Sonho de Creme',5.9,0,'unidade','Doces e bolos','🍩',24],
+     ['Rosca Doce de Coco',13.9,0,'unidade','Doces e bolos','🥯',12],
+     ['Queijo Minas Frescal',22.9,0,'peça 500g','Frios','🧀',15],
+     ['Presunto Cozido Fatiado',9.9,8.49,'200g','Frios','🥓',30],
+     ['Café Coado na Hora',5,0,'copo 300ml','Bebidas','☕',99],
+   ]],
+   ['s4','Açougue Boi de Ouro','acougue','🥩','#DC2626',4.8,756,'35–50',5.99,120,40,'Jardim América','Carnes nobres cortadas na hora, frango fresco e tudo para o seu churrasco.',[
+     ['Picanha Bovina',79.9,69.9,'kg','Bovinos','🥩',15],
+     ['Alcatra em Bife',49.9,0,'kg','Bovinos','🥩',20],
+     ['Patinho Moído',39.9,0,'kg','Bovinos','🥩',25],
+     ['Costela Bovina Ripa',32.9,0,'kg','Bovinos','🍖',18],
+     ['Frango Inteiro Resfriado',13.9,0,'kg','Aves','🍗',30],
+     ['Coxa e Sobrecoxa',15.9,12.9,'kg','Aves','🍗',35],
+     ['Linguiça Toscana',24.9,0,'kg','Suínos','🌭',28],
+     ['Filé de Tilápia',54.9,0,'kg','Peixes','🐟',12],
+     ['Carvão Vegetal',19.9,0,'saco 3kg','Churrasco','🔥',40],
+   ]],
+   ['s5','Empório Bebidas & Cia','bebidas','🍷','#7C3AED',4.6,532,'25–40',6.99,100,30,'Vila Nova','Bebidas geladas, vinhos selecionados e gelo para a sua festa.',[
+     ['Refrigerante Cola',9.99,8.49,'garrafa 2L','Refrigerantes','🥤',60],
+     ['Água Mineral sem Gás',3.29,0,'garrafa 1,5L','Águas','💧',100],
+     ['Suco de Uva Integral',14.9,0,'garrafa 1L','Sucos','🍇',30],
+     ['Cerveja Pilsen Lata',25.9,22.9,'pack 6 × 350ml','Cervejas','🍺',40],
+     ['Vinho Tinto Seco',39.9,0,'garrafa 750ml','Vinhos','🍷',22],
+     ['Água de Coco',11.9,0,'caixa 1L','Sucos','🥥',25],
+     ['Energético',9.9,0,'lata 473ml','Refrigerantes','⚡',50],
+     ['Gelo em Cubos',12,0,'saco 5kg','Gelo','🧊',30],
+   ]],
+   ['s6','Limpa Tudo Utilidades','limpeza','🧽','#0284C7',4.5,318,'40–60',4.99,70,25,'Centro','Produtos de limpeza e higiene com preço de atacado.',[
+     ['Sabão em Pó',21.9,18.9,'caixa 1,6kg','Lavanderia','🧺',30],
+     ['Papel Higiênico Folha Dupla',19.9,17.49,'12 rolos','Higiene','🧻',45],
+     ['Detergente Líquido Neutro',2.79,0,'frasco 500ml','Cozinha','🧴',100],
+     ['Água Sanitária',6.49,0,'frasco 2L','Limpeza geral','🧪',40],
+     ['Esponja Multiuso',5.49,0,'pacote 3 un','Cozinha','🧽',60],
+     ['Desinfetante Lavanda',9.9,0,'frasco 2L','Limpeza geral','🫧',35],
+     ['Saco de Lixo 50L',10.9,0,'rolo 30 un','Limpeza geral','🗑️',40],
+     ['Creme Dental',4.99,0,'tubo 90g','Higiene','🪥',70],
+     ['Sabonete em Barra',2.49,0,'unidade 85g','Higiene','🧼',90],
+   ]],
+   ['s7','Pet Feliz','pet','🐾','#DB2777',5.0,12,'30–45',5.99,150,30,'Jardim América','Rações, petiscos e acessórios para o seu melhor amigo.',[
+     ['Ração Cães Adultos',129.9,0,'saco 10kg','Rações','🐶',10],
+     ['Ração Gatos Castrados',59.9,0,'saco 3kg','Rações','🐱',12],
+     ['Areia Sanitária',18.9,0,'pacote 4kg','Higiene pet','🪣',20],
+     ['Petisco Bifinho',7.9,0,'pacote 65g','Petiscos','🦴',40],
+   ]],
+  ];
+  const stores=[],products=[];
+  S.forEach(([id,name,cat,emoji,color,rating,reviews,eta,fee,freeAbove,min,bairro,desc,P],i)=>{
+    stores.push({id,name,cat,emoji,color,rating,reviews,eta,fee,freeAbove,min,bairro,desc,open:true,
+      status:id==='s7'?'pendente':'ativa',ownerId:id==='s1'?'u2':null,phone:'(11) 3333-00'+(10+i),pickup:true,delivery:id==='s3'?'bairro':'propria',freeUntil:id==='s7'?undefined:1,createdAt:Date.now()-86400000*(60-i)});
+    P.forEach(([n,price,promo,unit,sec,e,stock],j)=>products.push({id:id+'p'+j,storeId:id,name:n,price,promo,unit,sec,emoji:e,stock,active:true,img:'',sold:Math.floor(Math.random()*300)}));
+  });
+  // pedidos históricos (para o painel ter números)
+  const orders=[];let seq=1000;
+  const live=stores.filter(s=>s.status==='ativa');
+  for(let k=0;k<46;k++){
+    const s=k<18?stores[0]:live[Math.floor(Math.random()*live.length)];
+    const ps=products.filter(p=>p.storeId===s.id).sort(()=>Math.random()-.5).slice(0,2+Math.floor(Math.random()*4));
+    const items=ps.map(p=>({pid:p.id,name:p.name,emoji:p.emoji,unit:p.unit,price:p.promo||p.price,qty:1+Math.floor(Math.random()*3)}));
+    const sub=+items.reduce((a,i)=>a+i.price*i.qty,0).toFixed(2);
+    const bz=s.delivery==='bairro',fee=bz?6.99:(s.freeAbove&&sub>=s.freeAbove?0:s.fee);
+    const t=Date.now()-Math.floor(Math.random()*9.5*86400000)-3600000;
+    orders.push({id:uid()+k,code:++seq,storeId:s.id,userId:'u1',customer:'Ana Paula',phone:'(11) 98888-1234',items,subtotal:sub,fee,total:+(sub+fee).toFixed(2),
+      commission:+(sub*0.05+2).toFixed(2),rate:0.05,fixed:2,courier:bz?'bairro':'loja',status:Math.random()<.07?'cancelado':'entregue',mode:'entrega',pay:['pix','cartao_online','cartao_entrega','dinheiro'][k%4],
+      address:users[0].address,note:'',createdAt:t,history:[{s:'novo',t}],rated:true});
+  }
+  // 2 pedidos novos para a mercearia
+  [0,1].forEach(n=>{
+    const ps=products.filter(p=>p.storeId==='s1').slice(n*3,n*3+3);
+    const items=ps.map(p=>({pid:p.id,name:p.name,emoji:p.emoji,unit:p.unit,price:p.promo||p.price,qty:n+1}));
+    const sub=+items.reduce((a,i)=>a+i.price*i.qty,0).toFixed(2);const t=Date.now()-(n?4:18)*60000;
+    orders.push({id:uid()+'n'+n,code:++seq,storeId:'s1',userId:'u1',customer:'Ana Paula',phone:'(11) 98888-1234',items,subtotal:sub,fee:4.99,total:+(sub+4.99).toFixed(2),
+      commission:+(sub*0.05+2).toFixed(2),rate:0.05,fixed:2,status:n?'novo':'preparando',mode:'entrega',pay:n?'pix':'dinheiro',address:users[0].address,note:n?'Por favor, ovos bem embalados 🙏':'',
+      createdAt:t,history:[{s:'novo',t}],rated:false});
+  });
+  orders.sort((a,b)=>b.createdAt-a.createdAt);
+  return {v:1,seq,users,stores,products,orders,settings:{commission:0.05,fixed:2,promoMonths:3,deliveryFee:6.99}};
+}
+
+/* ---------- estado ---------- */
+let db=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(DB_KEY));if(d&&d.v===1){if(d.settings.fixed==null){d.settings.fixed=2;d.orders.forEach(o=>{if(o.fixed==null){o.fixed=2;o.commission=+(o.commission+2).toFixed(2)}})}}if(d&&d.v===1){if(d.settings.promoMonths==null)d.settings.promoMonths=3;if(d.settings.deliveryFee==null)d.settings.deliveryFee=6.99;d.stores.forEach(x=>{if(!x.delivery)x.delivery='propria';if(x.freeUntil===undefined&&x.status!=='pendente')x.freeUntil=1});return d}}catch(e){}const d=seed();localStorage.setItem(DB_KEY,JSON.stringify(d));return d}
+function save(){localStorage.setItem(DB_KEY,JSON.stringify(db))}
+let cart=JSON.parse(localStorage.getItem(CART_KEY)||'[]');
+function saveCart(){localStorage.setItem(CART_KEY,JSON.stringify(cart));renderHeader()}
+let ses=JSON.parse(localStorage.getItem(SES_KEY)||'null');
+let addr=JSON.parse(localStorage.getItem(ADDR_KEY)||'null');
+const me=()=>ses&&db.users.find(u=>u.id===ses.uid);
+const storeOf=id=>db.stores.find(s=>s.id===id);
+const prodOf=id=>db.products.find(p=>p.id===id);
+const myStore=()=>{const u=me();return u&&u.storeId&&storeOf(u.storeId)};
+const priceOf=p=>p.promo&&p.promo<p.price?p.promo:p.price;
+const offOf=p=>p.promo&&p.promo<p.price?Math.round((1-p.promo/p.price)*100):0;
+const liveStores=()=>db.stores.filter(s=>s.status==='ativa');
+const liveProducts=()=>{const ids=new Set(liveStores().map(s=>s.id));return db.products.filter(p=>p.active&&ids.has(p.storeId))};
+const isBz=s=>s&&s.delivery==='bairro';
+const sFee=s=>isBz(s)?(+db.settings.deliveryFee||0):(+s.fee||0);
+const sFree=s=>isBz(s)?0:(+s.freeAbove||0);
+const feeOf=(s,sub)=>sFree(s)&&sub>=sFree(s)?0:sFee(s);
+const inPromo=s=>s&&s.freeUntil>Date.now();
+const netOf=o=>o.total-o.commission-(o.courier==='bairro'?o.fee:0);
+const pct=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const fixedFee=()=>+db.settings.fixed||0;
+const feeTxt=()=>pct(db.settings.commission)+(fixedFee()?' + '+fmt(fixedFee()).replace(',00',''):'');
+const commOf=(sub,s)=>inPromo(s)?0:+(sub*db.settings.commission+fixedFee()).toFixed(2);
+const promoN=()=>+db.settings.promoMonths||0;
+const promoTxt=()=>promoN()+(promoN()>1?' meses':' mês');
+
+/* ---------- pequenos componentes ---------- */
+function pimg(p,big){return isUrl(p.img)?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emo',textContent:'${p.emoji||'📦'}'}))">`:`<span class="emo"${big?' style="font-size:inherit"':''}>${p.emoji||'📦'}</span>`}
+function stepper(pid,q,sm){return `<div class="step${sm?' sm':''}"><button onclick="chgCart('${pid}',-1)" aria-label="Diminuir">−</button><b>${q}</b><button onclick="chgCart('${pid}',1)" aria-label="Aumentar">+</button></div>`}
+function pact(p){const it=cart.find(i=>i.pid===p.id);const s=storeOf(p.storeId);
+  if(p.stock<=0)return `<button class="btn-add" disabled>Esgotado</button>`;
+  if(s&&!s.open)return `<button class="btn-add" disabled>Loja fechada</button>`;
+  return it?stepper(p.id,it.qty):`<button class="btn-add" onclick="addCart('${p.id}')">+ Adicionar</button>`}
+function pcard(p,showStore=true){
+  const s=storeOf(p.storeId),off=offOf(p);
+  return `<div class="pc" data-pid="${p.id}">
+    <button class="pc-img" style="background:${tint(s.color,.9)}" onclick="openProduct('${p.id}')" aria-label="${esc(p.name)}">${off?`<span class="badge-off">-${off}%</span>`:''}${pimg(p)}${p.stock<=0?'<span class="badge-out">Esgotado</span>':''}</button>
+    <div class="pc-body">
+      <div class="pc-price">${off?`<b class="promo">${fmt(p.promo)}</b><s>${fmt(p.price)}</s>`:`<b>${fmt(p.price)}</b>`}</div>
+      <button class="pc-name" onclick="openProduct('${p.id}')">${esc(p.name)}</button>
+      <div class="pc-unit">${esc(p.unit)}</div>
+      ${showStore?`<a class="pc-store" href="#/loja/${s.id}">${s.emoji} ${esc(s.name)}</a>`:''}
+    </div>
+    <div class="pc-act">${pact(p)}</div>
+  </div>`}
+function slogo(s,cls=''){return `<span class="slogo ${cls}" style="background:${tint(s.color,.85)}">${s.emoji}</span>`}
+function scard(s){
+  const c=catOf(s.cat);
+  return `<a class="sc${s.open?'':' closed'}" href="#/loja/${s.id}">${slogo(s)}
+    <div class="info"><b>${esc(s.name)}</b>
+      <div class="m1"><span class="star">★ ${s.rating.toFixed(1)}</span> · ${c.name} · ${esc(s.bairro)}</div>
+      <div class="m2"><span>⏱ ${esc(s.eta)} min</span><span>•</span>${sFee(s)?`<span>Entrega ${fmt(sFee(s))}</span>`:'<span class="free">Entrega grátis</span>'}</div>
+    </div>${s.open?'':'<span class="closed-tag">Fechada</span>'}</a>`}
+function stPill(st){const [l,c,b]=ST[st]||[st,'#555','#eee'];return `<span class="pill" style="color:${c};background:${b}">● ${l}</span>`}
+
+/* ---------- cabeçalho ---------- */
+function cartCount(){return cart.reduce((a,i)=>a+i.qty,0)}
+function cartTotal(){return groupCart().reduce((a,g)=>a+g.sub+g.fee,0)}
+function renderHeader(){
+  const u=me(),n=cartCount();
+  const st=myStore();const newOrders=st?db.orders.filter(o=>o.storeId===st.id&&o.status==='novo').length:0;
+  $('#hact').innerHTML=`
+    ${u&&u.role==='lojista'?`<a class="hbtn" href="#/painel">🏪<span class="lbl">Minha loja</span>${newOrders?`<span class="dot">${newOrders}</span>`:''}</a>`:`<a class="hbtn sell" href="#/vender">🏪 Venda no ${APP.name}</a>`}
+    ${u?`<div class="menu"><button class="hbtn" onclick="toggleMenu(event)"><span class="ic">👤</span><span class="lbl">Olá, ${esc(u.name.split(' ')[0])}</span></button>
+      <div class="dropdown hide" id="dd"><div class="who"><b>${esc(u.name)}</b><span class="muted small">${esc(u.email)}</span></div>
+        <a href="#/pedidos">📦 Meus pedidos</a>
+        ${u.role==='lojista'?`<a href="#/painel">🏪 Painel da loja</a>`:''}
+        ${u.role==='admin'?`<a href="#/admin">🛡️ Administração</a>`:''}
+        <button onclick="openAddress()">📍 Meu endereço</button>
+        <button onclick="logout()">↩️ Sair</button></div></div>`
+     :`<a class="hbtn" href="#/entrar"><span class="ic">👤</span><span class="lbl">Entrar</span></a>`}
+    <button class="hbtn cart-btn" onclick="openCart()">🛒 <span>${n?fmt(cartTotal()):'Carrinho'}</span><span class="cnt">${n}</span></button>`;
+  const a=addr||(u&&u.address);
+  $('#addrLbl').textContent=a&&a.bairro?a.bairro+(a.rua?' · '+a.rua:''):'Informe seu bairro';
+  const h=location.hash||'#/';
+  $('#bnav').innerHTML=`
+    <a href="#/" class="${h==='#/'?'on':''}"><span class="ic">🏠</span>Início</a>
+    <a href="#/busca" class="${h.startsWith('#/busca')?'on':''}"><span class="ic">🔎</span>Buscar</a>
+    <button onclick="openCart()"><span class="ic">🛒</span>Carrinho${n?`<span class="dot">${n}</span>`:''}</button>
+    <a href="#/pedidos" class="${h.startsWith('#/pedidos')?'on':''}"><span class="ic">📦</span>Pedidos</a>
+    ${u&&u.role==='lojista'?`<a href="#/painel" class="${h.startsWith('#/painel')?'on':''}"><span class="ic">🏪</span>Loja${newOrders?`<span class="dot">${newOrders}</span>`:''}</a>`
+     :u&&u.role==='admin'?`<a href="#/admin" class="${h.startsWith('#/admin')?'on':''}"><span class="ic">🛡️</span>Admin</a>`
+     :`<a href="${u?'javascript:void(0)':'#/entrar'}" ${u?'onclick="toggleMenuM()"':''} class="${h.startsWith('#/entrar')?'on':''}"><span class="ic">👤</span>${u?'Conta':'Entrar'}</a>`}`;
+  const cur=new URLSearchParams((h.split('?')[1])||'').get('cat');
+  $('#catbar').innerHTML=`<a href="#/busca?ofertas=1" class="${h.includes('ofertas=1')?'on':''}">🔥 Ofertas</a>`+CATS.map(c=>`<a href="#/busca?cat=${c.id}" class="${cur===c.id?'on':''}">${c.e} ${c.name}</a>`).join('')+`<a href="#/lojas" class="${h.startsWith('#/lojas')?'on':''}">🏪 Todas as lojas</a>`;
+  $('#tbFee').textContent=feeTxt();
+}
+function toggleMenu(e){e.stopPropagation();$('#dd').classList.toggle('hide')}
+function toggleMenuM(){const u=me();openModal(`<div class="m-b"><h3>${esc(u.name)}</h3><p class="muted small" style="margin-bottom:16px">${esc(u.email)}</p>
+  <div style="display:grid;gap:8px"><a class="btn btn-l" href="#/pedidos" onclick="closeAll()">📦 Meus pedidos</a><button class="btn btn-l" onclick="openAddress()">📍 Meu endereço</button><a class="btn btn-l" href="#/vender" onclick="closeAll()">🏪 Venda no ${APP.name}</a><button class="btn btn-red" onclick="logout()">Sair</button></div></div>`)}
+document.addEventListener('click',()=>{const d=$('#dd');if(d)d.classList.add('hide')});
+
+/* ---------- carrinho ---------- */
+function groupCart(){
+  const map={};
+  cart=cart.filter(i=>prodOf(i.pid));
+  cart.forEach(i=>{const p=prodOf(i.pid);(map[p.storeId]=map[p.storeId]||[]).push({...i,p})});
+  return Object.entries(map).map(([sid,items])=>{const s=storeOf(sid);const sub=+items.reduce((a,i)=>a+priceOf(i.p)*i.qty,0).toFixed(2);return {s,items,sub,fee:feeOf(s,sub)}});
+}
+function addCart(pid,qty=1,silent){
+  const p=prodOf(pid);if(!p)return;
+  const it=cart.find(i=>i.pid===pid);
+  const cur=it?it.qty:0;
+  if(cur+qty>p.stock){toast('Só temos '+p.stock+' em estoque 😕');return}
+  if(it)it.qty+=qty;else cart.push({pid,qty});
+  saveCart();refreshP(pid);if(!silent)toast(`✅ ${p.name} no carrinho`);
+}
+function chgCart(pid,d){
+  const it=cart.find(i=>i.pid===pid);if(!it)return;
+  const p=prodOf(pid);
+  if(d>0&&it.qty+d>p.stock){toast('Estoque máximo atingido');return}
+  it.qty+=d;if(it.qty<=0)cart=cart.filter(i=>i.pid!==pid);
+  saveCart();refreshP(pid);
+}
+function refreshP(pid){const p=prodOf(pid);$$(`.pc[data-pid="${pid}"] .pc-act`).forEach(el=>el.innerHTML=pact(p));if($('#drawer').classList.contains('on'))renderCart();const pm=$('#pmAct');if(pm&&pm.dataset.pid===pid)pm.innerHTML=pmAct(p)}
+function openCart(){renderCart();$('#drawer').classList.add('on');$('#ovl').classList.add('on');document.body.style.overflow='hidden'}
+function renderCart(){
+  const g=groupCart();
+  if(!g.length){$('#drawer').innerHTML=`<div class="dr-h"><h3>Seu carrinho</h3><button class="x" onclick="closeAll()">×</button></div>
+    <div class="dr-b"><div class="empty"><div class="big">🛒</div><h3>Seu carrinho está vazio</h3><p>Que tal dar uma olhada nas ofertas do dia?</p><a class="btn btn-p" style="margin-top:18px" href="#/busca?ofertas=1" onclick="closeAll()">Ver ofertas</a></div></div>`;return}
+  let warn=false;
+  const body=g.map(({s,items,sub,fee})=>{
+    const lack=s.min&&sub<s.min;if(lack||!s.open)warn=true;
+    const toFree=sFree(s)&&fee>0?sFree(s)-sub:0;
+    return `<div class="cg"><div class="cg-h">${slogo(s)}<div class="grow"><b>${esc(s.name)}</b><div class="muted small">⏱ ${esc(s.eta)} min</div></div><a class="small" style="color:var(--g2);font-weight:600" href="#/loja/${s.id}" onclick="closeAll()">+ itens</a></div>
+      ${items.map(i=>`<div class="ci-row"><div class="ci-th" style="background:${tint(s.color,.9)}">${pimg(i.p)}</div>
+        <div class="grow"><div class="nm">${esc(i.p.name)}</div><div class="muted small">${esc(i.p.unit)}</div><div class="pr">${fmt(priceOf(i.p)*i.qty)}</div></div>${stepper(i.pid,i.qty,1)}</div>`).join('')}
+      <div class="cg-t"><div class="ln"><span class="muted">Subtotal</span><span>${fmt(sub)}</span></div>
+        <div class="ln"><span class="muted">Entrega</span><span>${fee?fmt(fee):'<b class="free">Grátis</b>'}</span></div>
+        ${toFree>0?`<div class="alert info" style="margin-top:8px;padding:8px 10px;font-size:12.5px">🛵 Faltam <b>${fmt(toFree)}</b> para entrega grátis nesta loja</div>`:''}
+        ${lack?`<div class="alert warn" style="margin-top:8px;padding:8px 10px;font-size:12.5px">⚠️ Pedido mínimo desta loja: <b>${fmt(s.min)}</b> (faltam ${fmt(s.min-sub)})</div>`:''}
+        ${!s.open?`<div class="alert err" style="margin-top:8px;padding:8px 10px;font-size:12.5px">Esta loja está fechada agora.</div>`:''}
+      </div></div>`}).join('');
+  const total=g.reduce((a,x)=>a+x.sub+x.fee,0);
+  $('#drawer').innerHTML=`<div class="dr-h"><h3>Seu carrinho <span class="muted small">(${cartCount()} itens)</span></h3><button class="x" onclick="closeAll()">×</button></div>
+    <div class="dr-b">${g.length>1?`<div class="alert info" style="margin-top:14px">🏪 Você está comprando de <b>${g.length} lojas</b>. Cada uma entrega separadamente.</div>`:''}${body}
+      <button class="btn btn-ghost btn-sm" style="margin-top:12px" onclick="if(confirm('Esvaziar o carrinho?')){cart=[];saveCart();renderCart();$$('.pc').forEach(e=>refreshP(e.dataset.pid))}">🗑️ Esvaziar carrinho</button></div>
+    <div class="dr-f"><div class="tot big"><span>Total</span><span>${fmt(total)}</span></div>
+      <button class="btn btn-p btn-block" style="margin-top:12px;height:50px;font-size:16px" ${warn?'disabled':''} onclick="closeAll();go('#/checkout')">Continuar para pagamento</button>
+      ${warn?'<p class="muted small" style="text-align:center;margin-top:8px">Ajuste os avisos acima para continuar</p>':''}</div>`;
+}
+
+/* ---------- modal, toast ---------- */
+function openModal(html,wide){const m=$('#modal');m.className='modal'+(wide?' wide':'');m.innerHTML=`<button class="x" onclick="closeAll()" aria-label="Fechar">×</button>`+html;$('#ovl').classList.add('on');requestAnimationFrame(()=>m.classList.add('on'));document.body.style.overflow='hidden'}
+function closeAll(){$('#modal').classList.remove('on');$('#drawer').classList.remove('on');$('#ovl').classList.remove('on');document.body.style.overflow='';setTimeout(()=>{if(!$('#modal').classList.contains('on'))$('#modal').innerHTML=''},250)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+let tt;function toast(m){const t=$('#toast');t.innerHTML=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+const go=h=>{if(location.hash===h)route();else location.hash=h};
+
+/* ---------- produto ---------- */
+function pmAct(p){const it=cart.find(i=>i.pid===p.id);const s=storeOf(p.storeId);
+  if(p.stock<=0)return `<button class="btn btn-l btn-block" disabled>Esgotado</button>`;
+  if(!s.open)return `<button class="btn btn-l btn-block" disabled>Loja fechada no momento</button>`;
+  return it?`<div class="row">${stepper(p.id,it.qty)}<button class="btn btn-p grow" onclick="closeAll();openCart()">Ver carrinho · ${fmt(priceOf(p)*it.qty)}</button></div>`
+    :`<button class="btn btn-p btn-block" style="height:50px;font-size:16px" onclick="addCart('${p.id}')">Adicionar ao carrinho · ${fmt(priceOf(p))}</button>`}
+function openProduct(pid){
+  const p=prodOf(pid),s=storeOf(p.storeId),off=offOf(p);
+  const more=db.products.filter(x=>x.storeId===s.id&&x.id!==p.id&&x.active&&x.sec===p.sec).slice(0,3);
+  openModal(`<div class="pm"><div class="pm-img" style="background:${tint(s.color,.88)}">${off?`<span class="badge-off" style="font-size:14px">-${off}%</span>`:''}${pimg(p,1)}</div>
+    <div class="pm-b"><a href="#/loja/${s.id}" onclick="closeAll()" class="row small" style="color:var(--g2);font-weight:600">${s.emoji} ${esc(s.name)} <span class="star">★ ${s.rating.toFixed(1)}</span></a>
+      <h2>${esc(p.name)}</h2><div class="muted">${esc(p.unit)} · ${esc(p.sec||'')}</div>
+      <div class="pm-price">${off?`<b style="color:var(--o2)">${fmt(p.promo)}</b><s class="muted">${fmt(p.price)}</s>`:`<b>${fmt(p.price)}</b>`}</div>
+      ${off?`<div class="alert info" style="margin-bottom:14px">💰 Você economiza ${fmt(p.price-p.promo)} por unidade</div>`:''}
+      <div class="muted small" style="margin-bottom:16px">${p.stock>0&&p.stock<=10?`<b style="color:var(--o2)">Últimas ${p.stock} unidades!</b> · `:''}Entrega em ${esc(s.eta)} min · ${sFee(s)?'Entrega '+fmt(sFee(s)):'Entrega grátis'}</div>
+      <div style="margin-top:auto" id="pmAct" data-pid="${p.id}">${pmAct(p)}</div>
+      ${more.length?`<div style="margin-top:20px"><b class="small">Combina com</b>${more.map(x=>`<button class="row" style="width:100%;padding:8px 0;border-bottom:1px solid var(--line);text-align:left" onclick="openProduct('${x.id}')"><span class="pth" style="background:${tint(s.color,.9)}">${x.emoji}</span><span class="grow small">${esc(x.name)}</span><b class="small">${fmt(priceOf(x))}</b></button>`).join('')}</div>`:''}
+    </div></div>`,true);
+}
+
+/* ---------- endereço ---------- */
+function openAddress(){
+  const u=me();const a=addr||(u&&u.address)||{};
+  openModal(`<div class="m-b"><h3>📍 Onde vamos entregar?</h3><p class="muted" style="margin-bottom:18px">Assim mostramos as lojas que atendem você.</p>
+    <form onsubmit="event.preventDefault();saveAddr(this)">
+      <div class="field"><label>CEP</label><input name="cep" value="${esc(a.cep||'')}" placeholder="00000-000" inputmode="numeric" maxlength="9" oninput="this.value=this.value.replace(/\\D/g,'').replace(/(\\d{5})(\\d)/,'$1-$2')"></div>
+      <div class="field"><label>Rua e número</label><input name="rua" value="${esc(a.rua||'')}" placeholder="Rua das Flores, 120"></div>
+      <div class="grid2"><div class="field"><label>Bairro *</label><input name="bairro" required value="${esc(a.bairro||'')}" placeholder="Centro"></div>
+      <div class="field"><label>Complemento</label><input name="comp" value="${esc(a.comp||'')}" placeholder="Apto, bloco…"></div></div>
+      <div class="field"><label>Cidade</label><input name="cidade" value="${esc(a.cidade||'')}" placeholder="São Paulo"></div>
+      <button class="btn btn-p btn-block">Salvar endereço</button></form></div>`);
+}
+function saveAddr(f){
+  addr={cep:f.cep.value.trim(),rua:f.rua.value.trim(),bairro:f.bairro.value.trim(),comp:f.comp.value.trim(),cidade:f.cidade.value.trim()};
+  localStorage.setItem(ADDR_KEY,JSON.stringify(addr));
+  const u=me();if(u){u.address={...addr};save()}
+  closeAll();renderHeader();toast('📍 Endereço salvo');if(location.hash.startsWith('#/checkout'))route();
+}
+
+/* ============ VIEWS ============ */
+let heroTimer,pendingModal=null;
+function vHome(){
+  const prods=liveProducts();
+  const offers=prods.filter(p=>offOf(p)&&p.stock>0).sort((a,b)=>offOf(b)-offOf(a));
+  const best=prods.filter(p=>p.stock>0).sort((a,b)=>b.sold-a.sold).slice(0,12);
+  const fresh=prods.filter(p=>storeOf(p.storeId).cat==='hortifruti'&&p.stock>0).slice(0,12);
+  const slides=[
+    {bg:'linear-gradient(115deg,#054D29,#0B8A4B 55%,#22A866)',tag:'ENTREGA NO MESMO DIA',t:'O mercado do seu bairro, na sua porta',p:'Mercearias, hortifrútis, padarias e açougues perto de você. Peça em minutos, receba fresquinho.',b:'Ver lojas perto de mim',h:'#/lojas',art:['🥖','🍎','🥬','🥩','🧀','🥛']},
+    {bg:'linear-gradient(115deg,#B33A00,#FF6B1A 60%,#FF9A4D)',tag:'OFERTAS DA SEMANA',t:'Até 25% off em hortifrúti e mercearia',p:'Preço de vizinho todo dia. Aproveite enquanto durar o estoque.',b:'Ver ofertas',h:'#/busca?ofertas=1',art:['🍓','🍌','☕','🍚','🥚','🍗']},
+    {bg:'linear-gradient(115deg,#13201A,#1E3A2C 55%,#076B39)',tag:'PARA LOJISTAS',t:`Venda online pagando só ${feeTxt()} por pedido`,p:promoN()?`Inauguração: ${promoTxt()} sem comissão. Sem mensalidade e sem adesão.`:'Sem mensalidade e sem taxa de adesão. Coloque sua loja no ar hoje mesmo.',b:'Quero vender',h:'#/vender',art:['🏪','📦','💚','🛵','📈','🤝']},
+  ];
+  const stores=liveStores().sort((a,b)=>(b.open-a.open)||b.rating-a.rating);
+  $('#app').innerHTML=`<div class="wrap">
+    <section class="hero">${slides.map((s,i)=>`<div class="slide${i?'':' on'}" style="background:${s.bg}"><div class="txt"><span class="tag">${s.tag}</span><h1>${s.t}</h1><p>${s.p}</p><a class="btn" style="background:#fff;color:var(--ink)" href="${s.h}">${s.b} →</a></div><div class="art">${s.art.map(e=>`<span>${e}</span>`).join('')}</div></div>`).join('')}
+      <div class="dots">${slides.map((s,i)=>`<button class="${i?'':'on'}" onclick="heroGo(${i})" aria-label="Banner ${i+1}"></button>`).join('')}</div></section>
+    <div class="perks">
+      <div class="perk"><span class="ic">🛵</span><div><b>Entrega rápida</b><span>Em até 60 minutos</span></div></div>
+      <div class="perk"><span class="ic">🏪</span><div><b>Comércio local</b><span>Lojas do seu bairro</span></div></div>
+      <div class="perk"><span class="ic">🔒</span><div><b>Compra segura</b><span>Pix, cartão ou dinheiro</span></div></div>
+      <div class="perk"><span class="ic">💚</span><div><b>Sem taxa de serviço</b><span>Você paga só o produto</span></div></div>
+    </div>
+    <section class="sec"><div class="sec-h"><div><h2>Categorias</h2></div></div>
+      <div class="cats">${CATS.map(c=>`<a class="cat" href="#/busca?cat=${c.id}"><span class="ci" style="background:${c.c}">${c.e}</span>${c.name}</a>`).join('')}</div></section>
+    ${offers.length?`<section class="sec"><div class="sec-h"><div><h2>🔥 Ofertas do dia</h2><p>Descontos reais das lojas do seu bairro</p></div><a href="#/busca?ofertas=1">Ver todas →</a></div>
+      <div class="scroller">${offers.slice(0,14).map(p=>pcard(p)).join('')}</div></section>`:''}
+    <section class="sec"><div class="sec-h"><div><h2>Lojas perto de você</h2><p>${stores.filter(s=>s.open).length} lojas abertas agora${addr&&addr.bairro?' para '+esc(addr.bairro):''}</p></div><a href="#/lojas">Ver todas →</a></div>
+      <div class="sgrid">${stores.slice(0,9).map(scard).join('')}</div></section>
+    ${best.length?`<section class="sec"><div class="sec-h"><div><h2>⭐ Mais vendidos</h2><p>O que os vizinhos mais compram</p></div><a href="#/busca">Ver mais →</a></div>
+      <div class="scroller">${best.map(p=>pcard(p)).join('')}</div></section>`:''}
+    ${fresh.length?`<section class="sec"><div class="sec-h"><div><h2>🥬 Hortifrúti fresquinho</h2><p>Colhido e entregue no mesmo dia</p></div><a href="#/busca?cat=hortifruti">Ver mais →</a></div>
+      <div class="scroller">${fresh.map(p=>pcard(p)).join('')}</div></section>`:''}
+    <section class="cta-sell"><div class="grow"><h2>Tem um comércio no bairro?<br>Venda online com a gente.</h2><p>Mercearia, hortifrúti, padaria, açougue, depósito de bebidas… Cadastre sua loja grátis e comece a receber pedidos. Sem mensalidade.</p>
+      <a class="btn btn-o" style="margin-top:20px" href="#/vender">Cadastrar minha loja →</a></div>
+      <div class="big">${feeTxt()}<small>por pedido. Para sempre.</small></div></section>
+  </div>`;
+  let cur=0;clearInterval(heroTimer);
+  window.heroGo=i=>{cur=i;$$('.slide').forEach((s,k)=>s.classList.toggle('on',k===i));$$('.dots button').forEach((s,k)=>s.classList.toggle('on',k===i))};
+  heroTimer=setInterval(()=>{if(!$('.slide'))return clearInterval(heroTimer);heroGo((cur+1)%slides.length)},5500);
+}
+
+function vStores(q){
+  const f=q.get('f')||'todas';
+  let list=liveStores();
+  if(f==='abertas')list=list.filter(s=>s.open);
+  if(f==='gratis')list=list.filter(s=>!sFee(s));
+  if(f==='nota')list=list.filter(s=>s.rating>=4.7);
+  list.sort((a,b)=>(b.open-a.open)||b.rating-a.rating);
+  const F=[['todas','Todas'],['abertas','Abertas agora'],['gratis','Entrega grátis'],['nota','Nota 4,7+']];
+  $('#app').innerHTML=`<div class="wrap"><section class="sec"><div class="sec-h"><div><h2>Todas as lojas</h2><p>${list.length} lojas encontradas</p></div></div>
+    <div class="chips" style="margin-bottom:16px">${F.map(([k,l])=>`<a class="chip${f===k?' on':''}" href="#/lojas?f=${k}">${l}</a>`).join('')}</div>
+    ${list.length?`<div class="sgrid">${list.map(scard).join('')}</div>`:`<div class="empty"><div class="big">🏪</div><h3>Nenhuma loja com esse filtro</h3></div>`}</section></div>`;
+}
+
+function vStore(id,q){
+  const s=storeOf(id);
+  const u=me();
+  if(!s||(s.status!=='ativa'&&!(u&&(u.role==='admin'||u.storeId===s.id)))){$('#app').innerHTML=`<div class="wrap"><div class="empty"><div class="big">🔍</div><h3>Loja não encontrada</h3><a class="btn btn-p" href="#/" style="margin-top:14px">Voltar ao início</a></div></div>`;return}
+  const all=db.products.filter(p=>p.storeId===s.id&&p.active);
+  const secs=[...new Set(all.map(p=>p.sec||'Outros'))];
+  const offers=all.filter(p=>offOf(p));
+  const c=catOf(s.cat);
+  $('#app').innerHTML=`<div class="s-cover" style="background:linear-gradient(120deg,${s.color},${tint(s.color,.35)})"><span class="pat">${s.emoji}</span></div>
+  <div class="wrap">
+    ${s.status!=='ativa'?`<div class="alert warn" style="margin-top:14px">👁️ Pré-visualização: esta loja ainda não está visível para os clientes (${esc(s.status)}).</div>`:''}
+    <div class="s-head">${slogo(s)}<div class="grow"><h1>${esc(s.name)}</h1>
+      <div class="s-meta"><span class="star">★ ${s.rating.toFixed(1)} <span class="muted" style="font-weight:400">(${s.reviews.toLocaleString('pt-BR')} avaliações)</span></span><span>${c.e} ${c.name}</span><span>📍 ${esc(s.bairro)}</span>
+      <span>${s.open?'<b style="color:var(--g)">● Aberta agora</b>':'<b style="color:var(--red)">● Fechada</b>'}</span></div></div></div>
+    <p class="muted" style="margin-top:14px;max-width:760px">${esc(s.desc)}</p>
+    <div class="s-info"><div><span>Tempo de entrega</span><b>⏱ ${esc(s.eta)} min</b></div><div><span>Taxa de entrega</span><b>${sFee(s)?fmt(sFee(s)):'<span class="free">Grátis</span>'}</b>${sFree(s)&&sFee(s)?`<span>grátis acima de ${fmt(sFree(s))}</span>`:''}${isBz(s)?'<span>🛵 entregador do '+APP.name+'</span>':''}</div>
+      <div><span>Pedido mínimo</span><b>${s.min?fmt(s.min):'Sem mínimo'}</b></div><div><span>Retirada na loja</span><b>${s.pickup?'✅ Disponível':'—'}</b></div></div>
+    ${!s.open?`<div class="alert err" style="margin-top:16px">Esta loja está fechada no momento. Você pode ver os produtos, mas não fazer pedidos agora.</div>`:''}
+    <div class="s-tabs"><div class="chips" id="secChips"><button class="chip on" data-sec="">Tudo</button>${offers.length?`<button class="chip" data-sec="__off">🔥 Ofertas</button>`:''}${secs.map(x=>`<button class="chip" data-sec="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      <label class="s-search">🔎<input id="sq" placeholder="Buscar nesta loja"></label></div>
+    <div id="sProds"></div>
+  </div>`;
+  let sel='',term='';
+  const draw=()=>{
+    const t=term.toLowerCase();
+    const fil=all.filter(p=>(!t||p.name.toLowerCase().includes(t))&&(sel===''||(sel==='__off'?offOf(p):(p.sec||'Outros')===sel)));
+    if(!fil.length){$('#sProds').innerHTML=`<div class="empty"><div class="big">🔍</div><h3>Nada encontrado</h3><p>Tente outro termo.</p></div>`;return}
+    const groups=sel||t?[[sel==='__off'?'Ofertas':sel||'Resultados',fil]]:secs.map(x=>[x,fil.filter(p=>(p.sec||'Outros')===x)]);
+    $('#sProds').innerHTML=groups.filter(g=>g[1].length).map(([n,ps])=>`<div class="s-sec"><h3>${esc(n)} <span class="muted small" style="font-weight:500">${ps.length}</span></h3><div class="pgrid">${ps.map(p=>pcard(p,false)).join('')}</div></div>`).join('');
+  };
+  $('#secChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;sel=b.dataset.sec;$$('#secChips .chip').forEach(x=>x.classList.toggle('on',x===b));draw()};
+  $('#sq').oninput=e=>{term=e.target.value;draw()};
+  draw();
+}
+
+function doSearch(q){q=q.trim();go('#/busca'+(q?'?q='+encodeURIComponent(q):''))}
+function vSearch(q){
+  const term=(q.get('q')||'').trim(),cat=q.get('cat')||'',ofertas=q.get('ofertas')==='1',ord=q.get('o')||'rel';
+  $('#q').value=term;
+  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const t=norm(term);
+  let ps=liveProducts().filter(p=>{const s=storeOf(p.storeId);return(!t||norm(p.name+' '+p.sec+' '+s.name).includes(t))&&(!cat||s.cat===cat)&&(!ofertas||offOf(p))});
+  if(ord==='menor')ps.sort((a,b)=>priceOf(a)-priceOf(b));
+  else if(ord==='maior')ps.sort((a,b)=>priceOf(b)-priceOf(a));
+  else if(ord==='desc')ps.sort((a,b)=>offOf(b)-offOf(a));
+  else ps.sort((a,b)=>(b.stock>0)-(a.stock>0)||b.sold-a.sold);
+  const stores=liveStores().filter(s=>(!t||norm(s.name+' '+catOf(s.cat).name).includes(t))&&(!cat||s.cat===cat));
+  const c=cat&&catOf(cat);
+  const title=ofertas?'🔥 Ofertas do dia':c?`${c.e} ${c.name}`:term?`Resultados para “${esc(term)}”`:'Todos os produtos';
+  const qs=k=>{const n=new URLSearchParams(q);Object.entries(k).forEach(([a,b])=>b===''?n.delete(a):n.set(a,b));return '#/busca?'+n.toString()};
+  $('#app').innerHTML=`<div class="wrap"><section class="sec">
+    <div class="sec-h"><div><h2>${title}</h2><p>${ps.length} produtos${stores.length&&!ofertas?` · ${stores.length} lojas`:''}</p></div>
+      <select onchange="go(this.value)" style="height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:#fff">
+        ${[['rel','Mais relevantes'],['menor','Menor preço'],['maior','Maior preço'],['desc','Maior desconto']].map(([k,l])=>`<option value="${qs({o:k})}" ${ord===k?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="chips" style="margin-bottom:18px"><a class="chip${!cat?' on':''}" href="${qs({cat:''})}">Todas</a>${CATS.map(x=>`<a class="chip${cat===x.id?' on':''}" href="${qs({cat:x.id})}">${x.e} ${x.name}</a>`).join('')}
+      <a class="chip${ofertas?' on':''}" href="${qs({ofertas:ofertas?'':'1'})}">🔥 Só ofertas</a></div>
+    ${stores.length&&!ofertas?`<h3 style="font-size:17px;margin-bottom:10px">Lojas</h3><div class="sgrid" style="margin-bottom:26px">${stores.slice(0,6).map(scard).join('')}</div><h3 style="font-size:17px;margin-bottom:10px">Produtos</h3>`:''}
+    ${ps.length?`<div class="pgrid">${ps.map(p=>pcard(p)).join('')}</div>`:`<div class="empty"><div class="big">🔍</div><h3>Não encontramos nada por aqui</h3><p>${c&&!stores.length?'Ainda não temos lojas desta categoria no seu bairro. Conhece alguma? <a href="#/vender" style="color:var(--g2);font-weight:600">Indique!</a>':'Confira a ortografia ou tente um termo mais genérico.'}</p></div>`}
+  </section></div>`;
+}
+
+/* ---------- checkout ---------- */
+let coState={mode:'entrega',pay:'pix'};
+function vCheckout(){
+  const u=me();
+  if(!u){toast('Entre na sua conta para finalizar');go('#/entrar?next=checkout');return}
+  const g=groupCart();
+  if(!g.length){$('#app').innerHTML=`<div class="wrap"><div class="empty"><div class="big">🛒</div><h3>Seu carrinho está vazio</h3><a class="btn btn-p" href="#/" style="margin-top:14px">Ir às compras</a></div></div>`;return}
+  const a=u.address||addr||{};
+  const pick=coState.mode==='retirada';
+  const canPick=g.every(x=>x.s.pickup);
+  if(pick&&!canPick)coState.mode='entrega';
+  const total=g.reduce((acc,x)=>acc+x.sub+(pick?0:x.fee),0);
+  $('#app').innerHTML=`<div class="wrap"><div class="co"><div>
+    <h1>Finalizar pedido</h1><p class="muted" style="margin-bottom:18px">Revise os dados e confirme. ${g.length>1?`Serão gerados <b>${g.length} pedidos</b>, um por loja.`:''}</p>
+    <div class="card"><h3><span class="n">1</span> Como você quer receber?</h3>
+      <label class="opt ${!pick?'on':''}"><input type="radio" name="mode" ${!pick?'checked':''} onchange="coState.mode='entrega';vCheckout()"><span class="ic">🛵</span><div><b>Entrega</b><span>Receba no seu endereço</span></div></label>
+      <label class="opt ${pick?'on':''}" ${canPick?'':'style="opacity:.5;pointer-events:none"'}><input type="radio" name="mode" ${pick?'checked':''} onchange="coState.mode='retirada';vCheckout()"><span class="ic">🏪</span><div><b>Retirar na loja</b><span>${canPick?'Sem taxa de entrega':'Indisponível para uma das lojas'}</span></div></label>
+      ${!pick?`<form id="addrF" onsubmit="return false" style="margin-top:14px">
+        <div class="grid2"><div class="field"><label>Rua e número *</label><input name="rua" required value="${esc(a.rua||'')}"></div><div class="field"><label>Complemento</label><input name="comp" value="${esc(a.comp||'')}"></div></div>
+        <div class="grid3"><div class="field"><label>Bairro *</label><input name="bairro" required value="${esc(a.bairro||'')}"></div><div class="field"><label>Cidade *</label><input name="cidade" required value="${esc(a.cidade||'')}"></div><div class="field"><label>CEP</label><input name="cep" value="${esc(a.cep||'')}"></div></div>
+      </form>`:''}
+      <div class="field" style="margin-bottom:0"><label>Telefone para contato *</label><input id="coPhone" value="${esc(u.phone||'')}" placeholder="(11) 90000-0000" inputmode="tel"></div>
+    </div>
+    <div class="card"><h3><span class="n">2</span> Pagamento</h3>
+      ${[['pix','⚡','Pix','Aprovação na hora (simulado nesta demo)'],['cartao_online','💳','Cartão de crédito','Pague agora pelo app (simulado)'],['cartao_entrega','🧾','Cartão na entrega','Maquininha com o entregador'],['dinheiro','💵','Dinheiro','Pague ao receber']]
+        .map(([k,ic,l,d])=>`<label class="opt ${coState.pay===k?'on':''}"><input type="radio" name="pay" ${coState.pay===k?'checked':''} onchange="coState.pay='${k}';$$('.opt').forEach(o=>o.classList.toggle('on',o.querySelector('input').checked))"><span class="ic">${ic}</span><div><b>${l}</b><span>${d}</span></div></label>`).join('')}
+      <div class="field" style="margin:6px 0 0"><label>Observações para a loja</label><textarea id="coNote" placeholder="Ex.: banana mais verde, troco para R$ 100…"></textarea></div>
+    </div></div>
+    <div class="sticky"><div class="card"><h3>Resumo</h3>
+      ${g.map(({s,items,sub,fee})=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="row" style="margin-bottom:6px">${slogo(s)}<b class="small grow">${esc(s.name)}</b></div>
+        <div class="items small">${items.map(i=>`<div><span>${i.qty}× ${esc(i.p.name)}</span><span>${fmt(priceOf(i.p)*i.qty)}</span></div>`).join('')}</div>
+        <div class="tot small"><span>Entrega</span><span>${pick?'Retirada':fee?fmt(fee):'Grátis'}</span></div></div>`).join('')}
+      <div style="padding-top:10px"><div class="tot"><span>Produtos</span><span>${fmt(g.reduce((a,x)=>a+x.sub,0))}</span></div>
+        <div class="tot"><span>Entregas</span><span>${pick?fmt(0):fmt(g.reduce((a,x)=>a+x.fee,0))}</span></div>
+        <div class="tot"><span>Taxa de serviço</span><span class="free">Grátis</span></div>
+        <div class="tot big"><span>Total</span><span>${fmt(total)}</span></div></div>
+      <button class="btn btn-p btn-block" style="height:52px;font-size:16px;margin-top:16px" onclick="placeOrder()">Confirmar pedido · ${fmt(total)}</button>
+      <p class="muted small" style="text-align:center;margin-top:10px">🔒 Ambiente seguro. Ao confirmar você concorda com os termos de uso.</p>
+    </div></div></div></div>`;
+}
+function placeOrder(){
+  const u=me();const g=groupCart();if(!g.length)return;
+  const pick=coState.mode==='retirada';
+  const phone=$('#coPhone').value.trim();
+  if(phone.replace(/\D/g,'').length<10){toast('Informe um telefone válido 📞');$('#coPhone').focus();return}
+  let address=null;
+  if(!pick){const f=$('#addrF');if(!f.reportValidity())return;address={rua:f.rua.value.trim(),comp:f.comp.value.trim(),bairro:f.bairro.value.trim(),cidade:f.cidade.value.trim(),cep:f.cep.value.trim()};u.address=address;addr=address;localStorage.setItem(ADDR_KEY,JSON.stringify(addr))}
+  for(const x of g){
+    if(!x.s.open){toast(`${x.s.name} fechou 😕`);return}
+    if(x.s.min&&x.sub<x.s.min){toast(`Pedido mínimo em ${x.s.name}: ${fmt(x.s.min)}`);return}
+    for(const i of x.items)if(i.qty>i.p.stock){toast(`Estoque insuficiente: ${i.p.name}`);return}
+  }
+  u.phone=phone;
+  const note=$('#coNote').value.trim();const rate=db.settings.commission;const created=[];
+  g.forEach(x=>{
+    const items=x.items.map(i=>({pid:i.pid,name:i.p.name,emoji:i.p.emoji,unit:i.p.unit,price:priceOf(i.p),qty:i.qty}));
+    x.items.forEach(i=>{i.p.stock-=i.qty;i.p.sold=(i.p.sold||0)+i.qty});
+    const fee=pick?0:x.fee;const t=Date.now();
+    const o={id:uid(),code:++db.seq,storeId:x.s.id,userId:u.id,customer:u.name,phone,items,subtotal:x.sub,fee,total:+(x.sub+fee).toFixed(2),
+      commission:commOf(x.sub,x.s),rate,fixed:fixedFee(),promo:inPromo(x.s),courier:!pick&&isBz(x.s)?'bairro':'loja',status:'novo',mode:pick?'retirada':'entrega',pay:coState.pay,address,note,createdAt:t,history:[{s:'novo',t}],rated:false};
+    db.orders.unshift(o);created.push(o);
+  });
+  save();cart=[];saveCart();
+  pendingModal=(`<div class="m-b" style="text-align:center;padding:36px 28px"><div style="font-size:64px">🎉</div><h3 style="font-size:24px;margin:8px 0">Pedido confirmado!</h3>
+    <p class="muted">${created.length>1?`${created.length} pedidos enviados para as lojas`:`Pedido #${created[0].code} enviado para ${esc(storeOf(created[0].storeId).name)}`}. Você pode acompanhar tudo em tempo real.</p>
+    ${coState.pay==='pix'?`<div class="alert info" style="margin-top:16px;text-align:left">⚡ Nesta demonstração o Pix é aprovado automaticamente. Na versão real aparece o QR Code aqui.</div>`:''}
+    <a class="btn btn-p btn-block" style="margin-top:20px" href="#/pedidos" onclick="closeAll()">Acompanhar pedido</a></div>`);
+  go('#/pedidos');
+}
+
+/* ---------- pedidos (cliente) ---------- */
+function flowOf(o){return o.mode==='retirada'?['novo','aceito','preparando','pronto','entregue']:['novo','aceito','preparando','caminho','entregue']}
+function timeline(o){
+  if(o.status==='cancelado')return `<div class="alert err" style="margin-bottom:14px">Pedido cancelado.</div>`;
+  const f=flowOf(o),idx=f.indexOf(o.status);
+  return `<div class="tl">${f.map((s,i)=>`<div class="${i<=idx?'done':''}${i===idx?' cur':''}">${ST[s][0]}</div>`).join('')}</div>`;
+}
+function vOrders(){
+  const u=me();
+  if(!u){go('#/entrar?next=pedidos');return}
+  const os=db.orders.filter(o=>o.userId===u.id);
+  $('#app').innerHTML=`<div class="wrap" style="max-width:860px"><section class="sec"><div class="sec-h"><div><h2>Meus pedidos</h2><p>${os.length} pedidos</p></div></div>
+    ${os.length?os.map(o=>{const s=storeOf(o.storeId);return `<div class="ord"><div class="ord-h">${slogo(s)}<div class="grow"><b>${esc(s.name)}</b><div class="muted small">Pedido #${o.code} · ${fdate(o.createdAt)} · ${o.mode==='retirada'?'Retirada':'Entrega'}</div></div>${stPill(o.status)}</div>
+      <div class="ord-b">${timeline(o)}
+        <div class="items">${o.items.map(i=>`<div><span>${i.qty}× ${i.emoji} ${esc(i.name)}</span><span>${fmt(i.price*i.qty)}</span></div>`).join('')}</div>
+        <div style="border-top:1px dashed var(--line);margin-top:8px;padding-top:8px"><div class="tot small"><span>Entrega</span><span>${o.fee?fmt(o.fee):'Grátis'}</span></div><div class="tot"><b>Total · ${PAY[o.pay]}</b><b>${fmt(o.total)}</b></div></div>
+        <div class="row" style="margin-top:12px;flex-wrap:wrap">
+          ${o.status==='novo'?`<button class="btn btn-red btn-sm" onclick="cancelOrder('${o.id}')">Cancelar pedido</button>`:''}
+          ${o.status==='entregue'&&!o.rated?`<button class="btn btn-o btn-sm" onclick="rateOrder('${o.id}')">⭐ Avaliar loja</button>`:''}
+          <button class="btn btn-l btn-sm" onclick="reorder('${o.id}')">🔁 Pedir de novo</button>
+          ${s.phone?`<a class="btn btn-ghost btn-sm" href="tel:${esc(s.phone.replace(/\D/g,''))}">📞 Falar com a loja</a>`:''}
+        </div></div></div>`}).join('')
+      :`<div class="empty"><div class="big">📦</div><h3>Você ainda não fez pedidos</h3><p>Quando fizer, eles aparecem aqui com o status em tempo real.</p><a class="btn btn-p" href="#/" style="margin-top:14px">Começar a comprar</a></div>`}
+  </section></div>`;
+}
+function cancelOrder(id){const o=db.orders.find(x=>x.id===id);if(!o||o.status!=='novo')return toast('Este pedido já foi aceito pela loja');if(!confirm('Cancelar este pedido?'))return;
+  setStatus(o,'cancelado');o.items.forEach(i=>{const p=prodOf(i.pid);if(p)p.stock+=i.qty});save();toast('Pedido cancelado');route()}
+function reorder(id){const o=db.orders.find(x=>x.id===id);let n=0;o.items.forEach(i=>{const p=prodOf(i.pid);if(p&&p.active&&p.stock>0){addCart(p.id,Math.min(i.qty,p.stock),true);n++}});toast(n?'🛒 Itens adicionados ao carrinho':'Esses itens não estão mais disponíveis');if(n)openCart()}
+function rateOrder(id){let v=5;openModal(`<div class="m-b" style="text-align:center"><h3>Como foi sua compra?</h3><p class="muted">Sua avaliação ajuda os vizinhos e o lojista.</p>
+  <div class="stars" id="stars" style="justify-content:center;margin:18px 0">${[1,2,3,4,5].map(i=>`<button class="on" data-v="${i}">★</button>`).join('')}</div>
+  <button class="btn btn-p btn-block" id="rateBtn">Enviar avaliação</button></div>`);
+  $('#stars').onclick=e=>{const b=e.target.closest('button');if(!b)return;v=+b.dataset.v;$$('#stars button').forEach(x=>x.classList.toggle('on',+x.dataset.v<=v))};
+  $('#rateBtn').onclick=()=>{const o=db.orders.find(x=>x.id===id);const s=storeOf(o.storeId);s.rating=+((s.rating*s.reviews+v)/(s.reviews+1)).toFixed(2);s.reviews++;o.rated=true;save();closeAll();toast('Obrigado pela avaliação! 💚');route()}}
+function setStatus(o,s){o.status=s;(o.history=o.history||[]).push({s,t:Date.now()})}
+
+/* ---------- auth ---------- */
+function vLogin(q){
+  const next=q.get('next')||'';const mode=q.get('m')||'in';
+  $('#app').innerHTML=`<div class="wrap"><div class="auth card" style="padding:30px">
+    <h2 style="font-size:24px;letter-spacing:-.5px">${mode==='in'?'Bem-vindo de volta 👋':'Crie sua conta'}</h2><p class="muted" style="margin-bottom:20px">${mode==='in'?'Entre para comprar e acompanhar seus pedidos.':'Leva menos de 1 minuto.'}</p>
+    <div class="tabs2"><button class="${mode==='in'?'on':''}" onclick="go('#/entrar?m=in${next?'&next='+next:''}')">Entrar</button><button class="${mode==='up'?'on':''}" onclick="go('#/entrar?m=up${next?'&next='+next:''}')">Criar conta</button></div>
+    <form onsubmit="event.preventDefault();${mode==='in'?'doLogin':'doSignup'}(this,'${next}')">
+      ${mode==='up'?`<div class="field"><label>Nome completo</label><input name="name" required autocomplete="name"></div><div class="field"><label>Celular</label><input name="phone" required inputmode="tel" placeholder="(11) 90000-0000"></div>`:''}
+      <div class="field"><label>E-mail</label><input name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label>Senha</label><input name="pass" type="password" required minlength="6" autocomplete="${mode==='in'?'current-password':'new-password'}"></div>
+      <button class="btn btn-p btn-block" style="height:48px">${mode==='in'?'Entrar':'Criar conta'}</button></form>
+    ${mode==='in'?`<div class="demo-acc"><p class="muted small" style="margin-top:6px">Contas de demonstração (senha 123456):</p>
+      <button onclick="quickLogin('cliente@bairro.app','${next}')">🛍️ <span><b>Cliente</b> — cliente@bairro.app</span></button>
+      <button onclick="quickLogin('lojista@bairro.app','${next}')">🏪 <span><b>Lojista</b> (Mercearia Dona Lurdes) — lojista@bairro.app</span></button>
+      <button onclick="quickLogin('admin@bairro.app','${next}')">🛡️ <span><b>Administrador</b> da plataforma — admin@bairro.app</span></button></div>`:''}
+  </div></div>`;
+}
+function startSession(u,next){ses={uid:u.id};localStorage.setItem(SES_KEY,JSON.stringify(ses));toast(`Olá, ${esc(u.name.split(' ')[0])}! 👋`);
+  go(next?'#/'+next:u.role==='lojista'?'#/painel':u.role==='admin'?'#/admin':'#/')}
+function doLogin(f,next){const u=db.users.find(x=>x.email.toLowerCase()===f.email.value.trim().toLowerCase()&&x.pass===f.pass.value);if(!u)return toast('E-mail ou senha incorretos');startSession(u,next)}
+function quickLogin(email,next){startSession(db.users.find(x=>x.email===email),next)}
+function doSignup(f,next){const email=f.email.value.trim().toLowerCase();if(db.users.some(x=>x.email.toLowerCase()===email))return toast('Este e-mail já tem conta. Entre com ele.');
+  const u={id:uid(),name:f.name.value.trim(),phone:f.phone.value.trim(),email,pass:f.pass.value,role:'cliente',address:addr||null};db.users.push(u);save();startSession(u,next)}
+function logout(){ses=null;localStorage.removeItem(SES_KEY);closeAll();toast('Até logo!');go('#/')}
+
+/* ---------- landing do lojista ---------- */
+function vSell(){
+  const u=me();const st=myStore();const rate=db.settings.commission;
+  $('#app').innerHTML=`<section class="sl-hero"><div class="wrap"><div>
+      <span class="pill" style="background:rgba(255,255,255,.18);color:#fff">🏪 PARA O COMÉRCIO LOCAL</span>${promoN()?` <span class="pill" style="background:var(--o);color:#fff">🎉 INAUGURAÇÃO: ${promoTxt().toUpperCase()} SEM COMISSÃO</span>`:''}
+      <h1>Venda online para o seu bairro pagando <em>só ${feeTxt()}</em></h1>
+      <p>Coloque sua mercearia, hortifrúti, padaria ou açougue na internet hoje. Você recebe os pedidos, entrega com seu próprio entregador (ou o cliente retira) e fica com quase tudo.</p>
+      <ul>${promoN()?`<li><b>${promoTxt()} sem comissão</b> para quem entrar na inauguração</li>`:''}<li>Sem mensalidade e sem taxa de adesão</li><li>Entrega do seu jeito: entregador próprio ou do ${APP.name}</li><li>Você só paga quando vende</li><li>Painel simples: pedidos, produtos, estoque e repasses</li><li>Seus clientes do bairro, sua marca</li></ul>
+      ${st?`<a class="btn" style="background:#fff;color:var(--g2)" href="#/painel">Ir para o painel da minha loja →</a>`:`<a class="btn btn-o" href="#cad">Cadastrar minha loja grátis →</a>`}
+    </div>
+    <div class="sim"><h3>Simule quanto sobra no seu bolso</h3><p class="muted small">Quanto você venderia por mês pelo app?</p>
+      <div class="val" id="simV">R$ 10.000</div><input type="range" min="1000" max="100000" step="1000" value="10000" id="simR">
+      <div class="cmp"><div class="us"><span>Com o ${APP.name} (${feeTxt()})</span><b id="simUs"></b><span>de taxa</span></div><div><span>Apps tradicionais (~20%)</span><b id="simThem"></b><span>de taxa</span></div></div>
+      <p class="muted small" style="margin-top:8px">Pedidos por mês (ticket médio R$ 60): <b id="simN"></b></p>
+      <div class="save" id="simSave"></div><p class="muted small" style="margin-top:10px">*Comparativo ilustrativo com uma taxa de 20% e ticket médio de R$ 60. Pagamentos online podem ter custo da operadora.</p></div>
+  </div></section>
+  <div class="wrap">
+    <section class="sec"><div class="sec-h"><div><h2>Como funciona</h2><p>Do cadastro ao primeiro pedido em poucas horas</p></div></div>
+      <div class="steps3"><div class="card"><div class="num">1</div><h3>Cadastre sua loja</h3><p class="muted">Preencha os dados básicos. Nossa equipe confere e aprova rapidinho.</p></div>
+      <div class="card"><div class="num">2</div><h3>Monte sua vitrine</h3><p class="muted">Cadastre produtos com preço, promoção e estoque. Defina taxa de entrega e pedido mínimo.</p></div>
+      <div class="card"><div class="num">3</div><h3>Receba pedidos</h3><p class="muted">Aceite, prepare e entregue. Acompanhe vendas e repasses no painel.</p></div></div></section>
+    <section class="sec"><div class="sec-h"><div><h2>Taxas transparentes</h2><p>Sem letras miúdas — e esse preço não muda</p></div></div>
+      <div class="price-box"><div class="card"><b>R$ 0</b><p class="muted">de mensalidade</p></div><div class="card"><b>R$ 0</b><p class="muted">de adesão</p></div><div class="card"><b>${feeTxt()}</b><p class="muted">por pedido concluído<br><span class="small">(${pct(rate)} sobre os produtos + ${fmt(fixedFee()).replace(',00','')} fixo${promoN()?` — <b>grátis nos ${promoTxt()} de inauguração</b>`:''})</span></p></div></div></section>
+    <section class="sec"><div class="sec-h"><div><h2>Entrega: você escolhe</h2><p>Dá para trocar quando quiser no painel</p></div></div>
+      <div class="steps3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="card"><div class="num">🛵</div><h3>Entregador próprio</h3><p class="muted">Você define a taxa, o “grátis acima de” e o tempo. A taxa de entrega é <b>100% sua</b>.</p></div>
+      <div class="card"><div class="num">📦</div><h3>Entregadores do ${APP.name}</h3><p class="muted">Não tem motoboy? A gente busca na loja e entrega. O cliente paga ${fmt(db.settings.deliveryFee)} de entrega e você não paga nada a mais.</p></div></div></section>
+    ${st?'':`<section class="sec" id="cad"><div class="card" style="max-width:760px;margin:0 auto;padding:30px">
+      <h2 style="font-size:24px;letter-spacing:-.5px">Cadastre sua loja</h2><p class="muted" style="margin-bottom:20px">É grátis. Você só paga ${feeTxt()} por pedido quando vender${promoN()?` — e nada nos primeiros ${promoTxt()}`:''}.</p>
+      <form onsubmit="event.preventDefault();doStoreSignup(this)">
+        <h3 style="font-size:15px;margin-bottom:10px">Sua loja</h3>
+        <div class="grid2"><div class="field"><label>Nome da loja *</label><input name="sname" required placeholder="Ex.: Mercearia São José"></div>
+        <div class="field"><label>Categoria *</label><select name="cat" required>${CATS.map(c=>`<option value="${c.id}">${c.e} ${c.name}</option>`).join('')}</select></div></div>
+        <div class="grid2"><div class="field"><label>Bairro de atendimento *</label><input name="bairro" required></div><div class="field"><label>Telefone / WhatsApp da loja *</label><input name="sphone" required inputmode="tel"></div></div>
+        <div class="grid2"><div class="field"><label>CNPJ ou CPF</label><input name="doc" placeholder="Opcional nesta etapa"></div><div class="field"><label>Quem vai entregar? *</label><select name="delivery"><option value="propria">Tenho entregador próprio</option><option value="bairro">Quero os entregadores do ${APP.name}</option></select></div></div>
+        ${u?`<p class="muted small" style="margin-bottom:14px">A loja será vinculada à sua conta <b>${esc(u.email)}</b>.</p>`:`<h3 style="font-size:15px;margin:8px 0 10px">Responsável</h3>
+        <div class="grid2"><div class="field"><label>Seu nome *</label><input name="name" required></div><div class="field"><label>E-mail *</label><input name="email" type="email" required></div></div>
+        <div class="field"><label>Senha *</label><input name="pass" type="password" required minlength="6"></div>`}
+        <label class="row small" style="margin-bottom:16px"><input type="checkbox" required style="accent-color:var(--g);width:17px;height:17px"> Li e aceito os termos para lojistas e a taxa de ${feeTxt()} por pedido.</label>
+        <button class="btn btn-o btn-block" style="height:50px;font-size:16px">Cadastrar minha loja</button></form></div></section>`}
+  </div>`;
+  const r=$('#simR');const upd=()=>{const v=+r.value;$('#simV').textContent=fmt(v).replace(',00','');const n=Math.max(1,Math.round(v/60)),us=v*rate+n*fixedFee();$('#simN').textContent=n;$('#simUs').textContent=fmt(us);$('#simThem').textContent=fmt(v*.2);$('#simSave').textContent=`💰 Você economiza ${fmt(v*.2-us)} por mês`};r.oninput=upd;upd();
+}
+function doStoreSignup(f){
+  let u=me();
+  if(u&&u.storeId)return go('#/painel');
+  if(u&&u.role==='admin')return toast('Use uma conta comum para cadastrar loja');
+  if(!u){const email=f.email.value.trim().toLowerCase();if(db.users.some(x=>x.email.toLowerCase()===email))return toast('E-mail já cadastrado. Entre e cadastre a loja logado.');
+    u={id:uid(),name:f.name.value.trim(),email,pass:f.pass.value,role:'lojista',phone:f.sphone.value.trim()};db.users.push(u)}
+  const c=catOf(f.cat.value);
+  const s={id:'s'+uid(),name:f.sname.value.trim(),cat:c.id,emoji:c.e,color:STORE_COLORS[db.stores.length%STORE_COLORS.length],rating:5,reviews:0,eta:'30–45',fee:4.99,freeAbove:0,min:15,
+    bairro:f.bairro.value.trim(),desc:'Nova loja no '+APP.name+'. Seja bem-vindo!',open:true,status:'pendente',ownerId:u.id,phone:f.sphone.value.trim(),doc:f.doc.value.trim(),pickup:true,delivery:f.delivery?.value||'propria',createdAt:Date.now()};
+  db.stores.push(s);u.role='lojista';u.storeId=s.id;save();
+  ses={uid:u.id};localStorage.setItem(SES_KEY,JSON.stringify(ses));
+  toast('🎉 Loja cadastrada! Agora monte sua vitrine.');go('#/painel/produtos');
+}
+
+/* ---------- painel do lojista ---------- */
+function vPanel(tab){
+  const u=me();
+  if(!u)return go('#/entrar?next=painel');
+  const s=myStore();
+  if(!s){$('#app').innerHTML=`<div class="wrap"><div class="empty"><div class="big">🏪</div><h3>Você ainda não tem uma loja</h3><p>Cadastre grátis e comece a vender.</p><a class="btn btn-o" href="#/vender" style="margin-top:14px">Cadastrar loja</a></div></div>`;return}
+  tab=tab||'inicio';
+  const os=db.orders.filter(o=>o.storeId===s.id);
+  const nNew=os.filter(o=>o.status==='novo').length;
+  const T=[['inicio','📊','Visão geral'],['pedidos','📦','Pedidos'],['produtos','🏷️','Produtos'],['financeiro','💰','Financeiro'],['loja','⚙️','Minha loja']];
+  $('#app').innerHTML=`<div class="wrap"><div class="pn"><nav class="pn-nav"><div class="st">${slogo(s)}<div><b>${esc(s.name)}</b><a href="#/loja/${s.id}" style="padding:0;font-size:12.5px;color:var(--g2)">Ver minha loja ↗</a></div></div>
+    ${T.map(([k,i,l])=>`<a href="#/painel/${k}" class="${tab===k?'on':''}">${i} ${l}${k==='pedidos'&&nNew?`<span class="cnt">${nNew}</span>`:''}</a>`).join('')}</nav>
+    <div id="pnBody"></div></div></div>`;
+  const B=$('#pnBody');
+  const head=(t,sub,extra='')=>`<div class="row" style="flex-wrap:wrap;align-items:flex-start"><div class="grow"><h1>${t}</h1><p class="muted">${sub}</p></div>${extra}</div>
+    ${s.status==='pendente'?`<div class="alert warn" style="margin-top:14px">⏳ Sua loja está <b>em análise</b>. Enquanto isso, cadastre seus produtos — assim que aprovarmos ela aparece para os clientes.</div>`:''}
+    ${s.status==='suspensa'?`<div class="alert err" style="margin-top:14px">Sua loja está suspensa. Fale com o suporte.</div>`:''}
+    ${inPromo(s)?`<div class="alert info" style="margin-top:14px;border-color:#86EFAC;background:#F0FDF4;color:#166534">🎉 <b>Período de inauguração:</b> sua loja não paga comissão até <b>${new Date(s.freeUntil).toLocaleDateString('pt-BR')}</b>. Depois disso: ${feeTxt()} por pedido.</div>`:s.status==='pendente'&&promoN()?`<div class="alert info" style="margin-top:14px">🎉 Ao ser aprovada, sua loja ganha <b>${promoTxt()} sem comissão</b>.</div>`:''}`;
+  const openSw=`<label class="row small" style="font-weight:600;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px">${s.open?'<span style="color:var(--g)">● Loja aberta</span>':'<span style="color:var(--red)">● Loja fechada</span>'}<span class="sw"><input type="checkbox" ${s.open?'checked':''} onchange="storeOf('${s.id}').open=this.checked;save();route()"><span></span></span></label>`;
+
+  if(tab==='inicio'){
+    const done=os.filter(o=>o.status!=='cancelado');
+    const today=done.filter(o=>dayKey(o.createdAt)===dayKey(Date.now()));
+    const month=done.filter(o=>new Date(o.createdAt).getMonth()===new Date().getMonth());
+    const gross=month.reduce((a,o)=>a+o.total,0),comm=month.reduce((a,o)=>a+o.commission,0),net=month.reduce((a,o)=>a+netOf(o),0);
+    const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=dayKey(d);return {l:d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''),v:done.filter(o=>dayKey(o.createdAt)===k).reduce((a,o)=>a+o.total,0)}});
+    const mx=Math.max(...days.map(d=>d.v),1);
+    const top={};done.forEach(o=>o.items.forEach(i=>{top[i.name]=top[i.name]||{n:i.name,e:i.emoji,q:0,v:0};top[i.name].q+=i.qty;top[i.name].v+=i.qty*i.price}));
+    const tops=Object.values(top).sort((a,b)=>b.v-a.v).slice(0,5);
+    const low=db.products.filter(p=>p.storeId===s.id&&p.active&&p.stock<=5);
+    B.innerHTML=head(`Olá, ${esc(u.name.split(' ')[0])}! 👋`,'Veja como está a sua loja hoje.',openSw)+`
+      ${nNew?`<a href="#/painel/pedidos" class="alert info" style="margin-top:14px;border-color:#93C5FD;background:#EFF6FF;color:#1E40AF">🔔 Você tem <b>${nNew} pedido${nNew>1?'s':''} novo${nNew>1?'s':''}</b> aguardando aceite →</a>`:''}
+      <div class="kpis"><div class="kpi"><span>💵 Vendas hoje</span><b>${fmt(today.reduce((a,o)=>a+o.total,0))}</b><small>${today.length} pedidos</small></div>
+        <div class="kpi"><span>📅 Vendas no mês</span><b>${fmt(gross)}</b><small>${month.length} pedidos</small></div>
+        <div class="kpi"><span>🧾 Ticket médio</span><b>${fmt(month.length?gross/month.length:0)}</b><small>no mês</small></div>
+        <div class="kpi"><span>💚 Você recebe</span><b style="color:var(--g2)">${fmt(net)}</b><small>taxa ${APP.name}: ${fmt(comm)}${inPromo(s)?' (inauguração 🎉)':''}</small></div></div>
+      <div class="grid2" style="gap:16px">
+        <div class="card"><b>Vendas dos últimos 7 dias</b><div class="bars">${days.map(d=>`<div class="b"><i style="height:${Math.max(2,d.v/mx*100)}%" data-v="${fmt(d.v)}"></i><span>${d.l}</span></div>`).join('')}</div></div>
+        <div class="card"><b>Mais vendidos</b>${tops.length?tops.map((t,i)=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="muted small" style="width:16px">${i+1}</span><span style="font-size:20px">${t.e}</span><span class="grow small">${esc(t.n)}<br><span class="muted">${t.q} vendidos</span></span><b class="small">${fmt(t.v)}</b></div>`).join(''):'<p class="muted small" style="margin-top:10px">Sem vendas ainda.</p>'}</div>
+      </div>
+      ${low.length?`<div class="card" style="margin-top:16px"><b>⚠️ Estoque baixo</b><div class="chips" style="margin-top:10px">${low.map(p=>`<button class="chip" onclick="editProduct('${p.id}')">${p.emoji} ${esc(p.name)} · <b style="color:${p.stock?'var(--o2)':'var(--red)'}">${p.stock}</b></button>`).join('')}</div></div>`:''}`;
+  }
+  if(tab==='pedidos'){
+    const f=new URLSearchParams(location.hash.split('?')[1]||'').get('f')||'ativos';
+    const F={ativos:['Em aberto',o=>!['entregue','cancelado'].includes(o.status)],entregue:['Concluídos',o=>o.status==='entregue'],cancelado:['Cancelados',o=>o.status==='cancelado'],todos:['Todos',()=>true]};
+    const list=os.filter(F[f][1]);
+    B.innerHTML=head('Pedidos','Aceite, prepare e entregue. O cliente acompanha cada etapa.')+`
+      <div class="chips" style="margin:16px 0">${Object.entries(F).map(([k,[l,fn]])=>`<a class="chip${f===k?' on':''}" href="#/painel/pedidos?f=${k}">${l} (${os.filter(fn).length})</a>`).join('')}</div>
+      ${list.length?list.map(o=>{const fl=flowOf(o),nx=fl[fl.indexOf(o.status)+1];
+        const lbl={aceito:'✅ Aceitar pedido',preparando:'👩‍🍳 Iniciar preparo',caminho:'🛵 Saiu para entrega',pronto:'🏪 Pronto para retirada',entregue:'✔️ Marcar como entregue'}[nx];
+        return `<div class="po${o.status==='novo'?' new':''}"><div>
+          <div class="row" style="flex-wrap:wrap"><b style="font-size:16px">#${o.code}</b>${stPill(o.status)}<span class="muted small">há ${ago(o.createdAt)} · ${fdate(o.createdAt)}</span></div>
+          <div class="small" style="margin:8px 0"><b>${esc(o.customer)}</b> · ${esc(o.phone||'')}<br>${o.mode==='retirada'?'🏪 Retirada na loja':`🛵 ${esc(o.address?.rua||'')}${o.address?.comp?', '+esc(o.address.comp):''} — ${esc(o.address?.bairro||'')}`}</div>
+          <div class="items" style="background:var(--bg);border-radius:10px;padding:8px 12px">${o.items.map(i=>`<div><span><b>${i.qty}×</b> ${esc(i.name)} <span class="muted">(${esc(i.unit||'')})</span></span><span>${fmt(i.price*i.qty)}</span></div>`).join('')}</div>
+          ${o.note?`<div class="alert warn" style="margin-top:8px;padding:8px 12px">📝 ${esc(o.note)}</div>`:''}
+        </div><div style="text-align:right;min-width:200px">
+          <div class="muted small">${PAY[o.pay]}</div><b style="font-size:20px">${fmt(o.total)}</b>
+          <div class="muted small">você recebe ${fmt(netOf(o))}</div>${o.courier==='bairro'?`<div class="small" style="color:var(--g2);font-weight:600">🛵 Entregador do ${APP.name} busca na loja</div>`:''}
+          <div style="display:grid;gap:6px;margin-top:12px">${nx?`<button class="btn btn-p btn-sm" onclick="advance('${o.id}')">${lbl}</button>`:''}
+          ${['novo','aceito'].includes(o.status)?`<button class="btn btn-red btn-sm" onclick="storeCancel('${o.id}')">Recusar / cancelar</button>`:''}</div>
+        </div></div>`}).join(''):`<div class="empty"><div class="big">📭</div><h3>Nenhum pedido aqui</h3><p>${f==='ativos'?'Quando chegar um pedido novo ele aparece nesta tela.':''}</p></div>`}`;
+  }
+  if(tab==='produtos'){
+    const ps=db.products.filter(p=>p.storeId===s.id);
+    B.innerHTML=head('Produtos',`${ps.length} produtos cadastrados · ${ps.filter(p=>p.active).length} ativos`,`<button class="btn btn-p" onclick="editProduct()">+ Novo produto</button>`)+`
+      <label class="s-search" style="margin:16px 0;width:100%;max-width:360px">🔎<input placeholder="Buscar produto" oninput="$$('#ptb tr').forEach(r=>r.style.display=r.dataset.n.includes(this.value.toLowerCase())?'':'none')"></label>
+      ${ps.length?`<div class="tbl-w"><table class="tbl"><thead><tr><th></th><th>Produto</th><th>Seção</th><th class="r">Preço</th><th class="r">Estoque</th><th>Ativo</th><th></th></tr></thead><tbody id="ptb">
+      ${ps.map(p=>`<tr data-n="${esc(p.name.toLowerCase())}"><td><span class="pth" style="background:${tint(s.color,.9)}">${isUrl(p.img)?`<img src="${esc(p.img)}" alt="">`:p.emoji}</span></td>
+        <td><b style="font-weight:600">${esc(p.name)}</b><div class="muted small">${esc(p.unit)}</div></td><td class="small">${esc(p.sec||'—')}</td>
+        <td class="r">${offOf(p)?`<b style="color:var(--o2)">${fmt(p.promo)}</b><br><s class="muted small">${fmt(p.price)}</s>`:fmt(p.price)}</td>
+        <td class="r"><b style="color:${p.stock<=0?'var(--red)':p.stock<=5?'var(--o2)':'inherit'}">${p.stock}</b></td>
+        <td><label class="sw"><input type="checkbox" ${p.active?'checked':''} onchange="prodOf('${p.id}').active=this.checked;save();toast(this.checked?'Produto ativado':'Produto oculto da loja')"><span></span></label></td>
+        <td class="r" style="white-space:nowrap"><button class="btn btn-ghost btn-sm" onclick="editProduct('${p.id}')">Editar</button></td></tr>`).join('')}</tbody></table></div>`
+      :`<div class="empty card"><div class="big">🏷️</div><h3>Sua vitrine está vazia</h3><p>Cadastre o primeiro produto — leva 30 segundos.</p><button class="btn btn-p" style="margin-top:14px" onclick="editProduct()">+ Cadastrar produto</button></div>`}`;
+  }
+  if(tab==='financeiro'){
+    const done=os.filter(o=>o.status==='entregue');
+    const g=done.reduce((a,o)=>a+o.total,0),c=done.reduce((a,o)=>a+o.commission,0),fees=done.filter(o=>o.courier!=='bairro').reduce((a,o)=>a+o.fee,0),bzf=done.filter(o=>o.courier==='bairro').reduce((a,o)=>a+o.fee,0),nt=done.reduce((a,o)=>a+netOf(o),0);
+    B.innerHTML=head('Financeiro','Pedidos entregues e o valor líquido de cada um.')+`
+      <div class="kpis"><div class="kpi"><span>Vendas brutas</span><b>${fmt(g)}</b><small>${done.length} pedidos entregues</small></div>
+        <div class="kpi"><span>Taxas de entrega</span><b>${fmt(fees)}</b><small>${bzf?`suas · ${fmt(bzf)} foram p/ entregadores do ${APP.name}`:'100% suas'}</small></div>
+        <div class="kpi"><span>Taxa ${APP.name}</span><b style="color:var(--o2)">− ${fmt(c)}</b><small>${pct(db.settings.commission)} sobre produtos + ${fmt(fixedFee()).replace(',00','')}/pedido</small></div>
+        <div class="kpi"><span>Líquido para você</span><b style="color:var(--g2)">${fmt(nt)}</b><small>repasse semanal</small></div></div>
+      <div class="alert info" style="margin-bottom:16px">ℹ️ Pagamentos em dinheiro e cartão na entrega ficam direto com você; a taxa da plataforma desses pedidos é compensada no repasse dos pagamentos online.</div>
+      <div class="tbl-w"><table class="tbl"><thead><tr><th>Pedido</th><th>Data</th><th>Pagamento</th><th class="r">Total</th><th class="r">Taxa</th><th class="r">Líquido</th></tr></thead><tbody>
+      ${done.slice(0,60).map(o=>`<tr><td><b>#${o.code}</b></td><td class="small">${fdate(o.createdAt)}</td><td class="small">${PAY[o.pay]}</td><td class="r">${fmt(o.total)}</td><td class="r" style="color:var(--o2)">${o.promo?'🎉 grátis':'− '+fmt(o.commission)}${o.courier==='bairro'?`<div class="muted small">+ entrega ${fmt(o.fee)}</div>`:''}</td><td class="r"><b>${fmt(netOf(o))}</b></td></tr>`).join('')||'<tr><td colspan="6" class="muted" style="text-align:center;padding:30px">Nenhum pedido entregue ainda.</td></tr>'}
+      </tbody></table></div>`;
+  }
+  if(tab==='loja'){
+    B.innerHTML=head('Minha loja','Essas informações aparecem para os clientes.',openSw)+`
+      <form class="card" style="margin-top:16px" onsubmit="event.preventDefault();saveStore(this)">
+        <div class="grid2"><div class="field"><label>Nome da loja</label><input name="name" required value="${esc(s.name)}"></div>
+        <div class="field"><label>Categoria</label><select name="cat">${CATS.map(c=>`<option value="${c.id}" ${s.cat===c.id?'selected':''}>${c.e} ${c.name}</option>`).join('')}</select></div></div>
+        <div class="field"><label>Descrição</label><textarea name="desc" maxlength="240">${esc(s.desc)}</textarea></div>
+        <div class="grid2"><div class="field"><label>Bairro</label><input name="bairro" required value="${esc(s.bairro)}"></div><div class="field"><label>Telefone / WhatsApp</label><input name="phone" value="${esc(s.phone||'')}"></div></div>
+        <h3 style="font-size:15px;margin:10px 0 12px">Entrega</h3>
+        <div class="field"><label>Quem faz as entregas?</label><select name="delivery"><option value="propria" ${!isBz(s)?'selected':''}>Eu mesmo (entregador próprio) — a taxa de entrega é 100% minha</option><option value="bairro" ${isBz(s)?'selected':''}>Entregadores do ${APP.name} — cliente paga ${fmt(db.settings.deliveryFee)} de entrega</option></select><span class="hint">Com os entregadores do ${APP.name}, a taxa e o “grátis acima de” abaixo não se aplicam.</span></div>
+        <div class="grid3"><div class="field"><label>Tempo estimado (min)</label><input name="eta" value="${esc(s.eta)}" placeholder="30–45"></div>
+          <div class="field"><label>Taxa de entrega (R$)</label><input name="fee" inputmode="decimal" value="${String(s.fee).replace('.',',')}"><span class="hint">0 = entrega grátis</span></div>
+          <div class="field"><label>Grátis acima de (R$)</label><input name="freeAbove" inputmode="decimal" value="${String(s.freeAbove||0).replace('.',',')}"><span class="hint">0 = não oferecer</span></div></div>
+        <div class="grid3"><div class="field"><label>Pedido mínimo (R$)</label><input name="min" inputmode="decimal" value="${String(s.min||0).replace('.',',')}"></div>
+          <div class="field"><label>Retirada na loja</label><select name="pickup"><option value="1" ${s.pickup?'selected':''}>Sim, aceito</option><option value="0" ${!s.pickup?'selected':''}>Não</option></select></div>
+          <div class="field"><label>Cor da loja</label><input name="color" type="color" value="${s.color}" style="padding:4px"></div></div>
+        <div class="field"><label>Ícone da loja</label><input type="hidden" name="emoji" value="${s.emoji}"><div class="emoji-pick" id="ep">${EMOJIS.slice(0,24).map(e=>`<button type="button" class="${e===s.emoji?'on':''}" onclick="this.form.emoji.value='${e}';$$('#ep button').forEach(b=>b.classList.toggle('on',b===this))">${e}</button>`).join('')}</div></div>
+        <button class="btn btn-p">Salvar alterações</button></form>`;
+  }
+}
+function advance(id){const o=db.orders.find(x=>x.id===id);const f=flowOf(o);const nx=f[f.indexOf(o.status)+1];if(!nx)return;setStatus(o,nx);save();toast(`Pedido #${o.code}: ${ST[nx][0]}`);route()}
+function storeCancel(id){const o=db.orders.find(x=>x.id===id);if(!confirm(`Cancelar o pedido #${o.code}? O cliente será avisado.`))return;setStatus(o,'cancelado');o.items.forEach(i=>{const p=prodOf(i.pid);if(p)p.stock+=i.qty});save();toast('Pedido cancelado');route()}
+function saveStore(f){const s=myStore();
+  Object.assign(s,{name:f.name.value.trim(),cat:f.cat.value,desc:f.desc.value.trim(),bairro:f.bairro.value.trim(),phone:f.phone.value.trim(),eta:f.eta.value.trim()||'30–45',
+    delivery:f.delivery.value,fee:Math.max(0,num(f.fee.value)),freeAbove:Math.max(0,num(f.freeAbove.value)),min:Math.max(0,num(f.min.value)),pickup:f.pickup.value==='1',color:f.color.value,emoji:f.emoji.value});
+  save();toast('✅ Loja atualizada');route()}
+function editProduct(pid){
+  const s=myStore();const p=pid?prodOf(pid):{name:'',unit:'unidade',sec:'',price:'',promo:'',stock:10,emoji:catOf(s.cat).e,img:'',active:true};
+  const secs=[...new Set(db.products.filter(x=>x.storeId===s.id).map(x=>x.sec).filter(Boolean))];
+  const br=v=>v===''||v==null?'':String(v).replace('.',',');
+  openModal(`<div class="m-b"><h3>${pid?'Editar produto':'Novo produto'}</h3><p class="muted small" style="margin-bottom:18px">Capriche no nome: é assim que o cliente procura.</p>
+    <form onsubmit="event.preventDefault();saveProduct(this,'${pid||''}')">
+      <div class="field"><label>Nome do produto *</label><input name="name" required maxlength="80" value="${esc(p.name)}" placeholder="Ex.: Arroz Branco Tipo 1 5kg"></div>
+      <div class="grid2"><div class="field"><label>Unidade / embalagem *</label><input name="unit" required value="${esc(p.unit)}" placeholder="kg, pacote 1kg, unidade…"></div>
+      <div class="field"><label>Seção da loja</label><input name="sec" list="secl" value="${esc(p.sec)}" placeholder="Ex.: Grãos e cereais"><datalist id="secl">${secs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div></div>
+      <div class="grid3"><div class="field"><label>Preço (R$) *</label><input name="price" required inputmode="decimal" value="${br(p.price)}" placeholder="0,00"></div>
+      <div class="field"><label>Preço promocional</label><input name="promo" inputmode="decimal" value="${p.promo?br(p.promo):''}" placeholder="opcional"></div>
+      <div class="field"><label>Estoque *</label><input name="stock" required type="number" min="0" value="${p.stock}"></div></div>
+      <div class="field"><label>Foto (link da imagem)</label><input name="img" value="${esc(p.img||'')}" placeholder="https://… (opcional — sem foto usamos o ícone)"></div>
+      <div class="field"><label>Ícone</label><input type="hidden" name="emoji" value="${p.emoji}"><div class="emoji-pick" id="pe">${EMOJIS.map(e=>`<button type="button" class="${e===p.emoji?'on':''}" onclick="this.form.emoji.value='${e}';$$('#pe button').forEach(b=>b.classList.toggle('on',b===this))">${e}</button>`).join('')}</div></div>
+      <div class="row" style="margin-top:8px">${pid?`<button type="button" class="btn btn-red" onclick="delProduct('${pid}')">Excluir</button>`:''}<span class="grow"></span><button type="button" class="btn btn-l" onclick="closeAll()">Cancelar</button><button class="btn btn-p">Salvar</button></div>
+    </form></div>`);
+}
+function saveProduct(f,pid){
+  const s=myStore();const price=num2(f.price.value),promo=num2(f.promo.value);
+  if(price<=0)return toast('Informe um preço válido');
+  if(promo&&promo>=price)return toast('O preço promocional precisa ser menor que o preço normal');
+  const img=f.img.value.trim();if(img&&!isUrl(img))return toast('O link da foto precisa começar com http(s)://');
+  const data={name:f.name.value.trim(),unit:f.unit.value.trim(),sec:f.sec.value.trim()||'Outros',price:+price.toFixed(2),promo:promo?+promo.toFixed(2):0,stock:Math.max(0,parseInt(f.stock.value)||0),emoji:f.emoji.value,img};
+  if(pid)Object.assign(prodOf(pid),data);else db.products.push({id:'p'+uid(),storeId:s.id,active:true,sold:0,...data});
+  save();closeAll();toast(pid?'✅ Produto atualizado':'✅ Produto cadastrado');route();
+}
+function delProduct(pid){if(!confirm('Excluir este produto?'))return;db.products=db.products.filter(p=>p.id!==pid);cart=cart.filter(i=>i.pid!==pid);save();saveCart();closeAll();toast('Produto excluído');route()}
+
+/* ---------- administração ---------- */
+function vAdmin(){
+  const u=me();
+  if(!u||u.role!=='admin'){$('#app').innerHTML=`<div class="wrap"><div class="empty"><div class="big">🛡️</div><h3>Área restrita</h3><p>Entre com a conta de administrador.</p><a class="btn btn-p" href="#/entrar?next=admin" style="margin-top:14px">Entrar</a></div></div>`;return}
+  const ok=db.orders.filter(o=>o.status!=='cancelado');
+  const gmv=ok.reduce((a,o)=>a+o.total,0),rev=db.orders.filter(o=>o.status==='entregue').reduce((a,o)=>a+o.commission,0),bzRev=db.orders.filter(o=>o.status==='entregue'&&o.courier==='bairro').reduce((a,o)=>a+o.fee,0),promoSt=db.stores.filter(inPromo).length;
+  const pend=db.stores.filter(s=>s.status==='pendente');
+  const byStore=sid=>ok.filter(o=>o.storeId===sid).reduce((a,o)=>a+o.total,0);
+  $('#app').innerHTML=`<div class="wrap"><section class="sec"><div class="row" style="flex-wrap:wrap"><div class="grow"><h1 style="font-size:26px;letter-spacing:-.6px">🛡️ Administração</h1><p class="muted">Visão geral da plataforma</p></div>
+    <form class="row card" style="padding:10px 14px;flex-wrap:wrap" onsubmit="event.preventDefault();const v=num(this.c.value);if(v<0||v>50)return toast('Use entre 0 e 50%');const fx=num(this.f.value);if(!(fx>=0&&fx<=50))return toast('Taxa fixa entre R$ 0 e R$ 50');const pm=Math.round(num(this.pm.value)),df=num(this.df.value);if(pm<0||pm>24)return toast('Meses grátis: 0 a 24');if(df<0||df>50)return toast('Entrega do app: R$ 0 a R$ 50');db.settings.commission=v/100;db.settings.fixed=fx;db.settings.promoMonths=pm;db.settings.deliveryFee=df;save();toast('Comissão: '+feeTxt()+' por pedido');route()">
+      <label class="small" style="font-weight:600">Comissão padrão</label><input name="c" value="${(db.settings.commission*100).toString().replace('.',',')}" style="width:64px;height:36px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;text-align:right">% + R$<input name="f" value="${String(fixedFee()).replace('.',',')}" style="width:56px;height:36px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;text-align:right">
+      <label class="small" style="font-weight:600;margin-left:8px" title="Meses sem comissão para lojas aprovadas a partir de agora">🎉 Inauguração</label><input name="pm" value="${promoN()}" style="width:44px;height:36px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;text-align:right">meses
+      <label class="small" style="font-weight:600;margin-left:8px">🛵 Entrega do app R$</label><input name="df" value="${String(db.settings.deliveryFee).replace('.',',')}" style="width:60px;height:36px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;text-align:right"><button class="btn btn-p btn-sm">Salvar</button></form></div>
+    <div class="kpis"><div class="kpi"><span>💰 Volume vendido (GMV)</span><b>${fmt(gmv)}</b><small>${ok.length} pedidos</small></div>
+      <div class="kpi"><span>📈 Receita da plataforma</span><b style="color:var(--g2)">${fmt(rev)}</b><small>comissões de pedidos entregues${bzRev?` · + ${fmt(bzRev)} de entregas do app (pagar entregadores)`:''}</small></div>
+      <div class="kpi"><span>🏪 Lojas ativas</span><b>${liveStores().length}</b><small>${pend.length} aguardando aprovação${promoSt?` · ${promoSt} em inauguração 🎉`:''}</small></div>
+      <div class="kpi"><span>👥 Clientes</span><b>${db.users.filter(x=>x.role==='cliente').length}</b><small>${db.products.length} produtos cadastrados</small></div></div>
+    ${pend.length?`<div class="alert warn" style="margin-bottom:16px">⏳ <b>${pend.length} loja${pend.length>1?'s':''}</b> aguardando aprovação.</div>`:''}
+    <h3 style="font-size:18px;margin:10px 0 12px">Lojas</h3>
+    <div class="tbl-w"><table class="tbl"><thead><tr><th></th><th>Loja</th><th>Categoria</th><th>Bairro</th><th class="r">Vendas</th><th>Status</th><th></th></tr></thead><tbody>
+      ${db.stores.slice().sort((a,b)=>(a.status==='pendente'?-1:0)-(b.status==='pendente'?-1:0)).map(s=>`<tr><td>${slogo(s)}</td><td><a href="#/loja/${s.id}" style="font-weight:600">${esc(s.name)}</a><div class="muted small">${esc(s.phone||'')}${s.doc?' · '+esc(s.doc):''}</div></td>
+        <td class="small">${catOf(s.cat).name}${isBz(s)?'<div class="muted">🛵 entrega do app</div>':''}${inPromo(s)?`<div style="color:var(--g2)">🎉 grátis até ${new Date(s.freeUntil).toLocaleDateString('pt-BR')}</div>`:''}</td><td class="small">${esc(s.bairro)}</td><td class="r">${fmt(byStore(s.id))}</td>
+        <td>${s.status==='ativa'?'<span class="pill" style="background:var(--gl);color:var(--g2)">Ativa</span>':s.status==='pendente'?'<span class="pill" style="background:#FFF6E0;color:#946200">Pendente</span>':'<span class="pill" style="background:#FEECEC;color:var(--red)">Suspensa</span>'}</td>
+        <td class="r" style="white-space:nowrap">${s.status!=='ativa'?`<button class="btn btn-p btn-sm" onclick="setStore('${s.id}','ativa')">${s.status==='pendente'?'Aprovar':'Reativar'}</button>`:`<button class="btn btn-red btn-sm" onclick="setStore('${s.id}','suspensa')">Suspender</button>`}</td></tr>`).join('')}
+    </tbody></table></div>
+    <h3 style="font-size:18px;margin:26px 0 12px">Últimos pedidos</h3>
+    <div class="tbl-w"><table class="tbl"><thead><tr><th>Pedido</th><th>Loja</th><th>Cliente</th><th>Data</th><th>Status</th><th class="r">Total</th><th class="r">Comissão</th></tr></thead><tbody>
+      ${db.orders.slice(0,25).map(o=>`<tr><td><b>#${o.code}</b></td><td class="small">${esc(storeOf(o.storeId)?.name||'—')}</td><td class="small">${esc(o.customer)}</td><td class="small">${fdate(o.createdAt)}</td><td>${stPill(o.status)}</td><td class="r">${fmt(o.total)}</td><td class="r">${fmt(o.commission)}</td></tr>`).join('')}
+    </tbody></table></div></section></div>`;
+}
+function setStore(id,st){const s=storeOf(id);if(st==='suspensa'&&!confirm(`Suspender ${s.name}? Ela some do site.`))return;s.status=st;let pm='';if(st==='ativa'&&s.freeUntil===undefined&&promoN()>0){const d=new Date();d.setMonth(d.getMonth()+promoN());s.freeUntil=d.getTime();pm=` · sem comissão até ${d.toLocaleDateString('pt-BR')}`}save();toast(st==='ativa'?`✅ ${s.name} está no ar${pm}`:`${s.name} suspensa`);route()}
+
+/* ---------- roteador ---------- */
+function route(){
+  const h=location.hash.slice(1)||'/';
+  const [path,qs]=h.split('?');const parts=path.split('/').filter(Boolean);const q=new URLSearchParams(qs||'');
+  clearInterval(heroTimer);closeAll();
+  const v=parts[0]||'';
+  if(v==='')vHome();
+  else if(v==='lojas')vStores(q);
+  else if(v==='loja')vStore(parts[1],q);
+  else if(v==='busca')vSearch(q);
+  else if(v==='checkout')vCheckout();
+  else if(v==='pedidos')vOrders();
+  else if(v==='entrar')vLogin(q);
+  else if(v==='vender')vSell();
+  else if(v==='painel')vPanel(parts[1]);
+  else if(v==='admin')vAdmin();
+  else vHome();
+  if(v!=='busca')$('#q').value='';
+  renderHeader();
+  window.scrollTo({top:0,behavior:'instant'});
+  if(pendingModal){const m=pendingModal;pendingModal=null;openModal(m)}
+}
+function resetDemo(){if(!confirm('Apagar tudo e restaurar os dados de exemplo?'))return;localStorage.removeItem(DB_KEY);localStorage.removeItem(CART_KEY);localStorage.removeItem(SES_KEY);db=load();cart=[];ses=null;toast('Dados de exemplo restaurados');go('#/')}
+// sincroniza entre abas (ex.: cliente numa aba, lojista na outra)
+window.addEventListener('storage',e=>{if(e.key===DB_KEY){db=load();const keep=window.scrollY;route();window.scrollTo(0,keep)}if(e.key===CART_KEY){cart=JSON.parse(e.newValue||'[]');renderHeader()}});
+window.addEventListener('hashchange',route);
+$('#yr').textContent=new Date().getFullYear();
+$$('.brand').forEach(e=>e.textContent=APP.name);
+route();
+
+/* ---------- app instalável (PWA) ---------- */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+let instEvt=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function instBanner(){
+  if(standalone()||localStorage.getItem('bairro_inst_x')||document.querySelector('.inst'))return;
+  if(!instEvt&&!isIOS)return;
+  const d=document.createElement('div');d.className='inst';
+  d.innerHTML=`<img src="icons/icon-192.png" alt=""><div class="grow"><b>Baixe o app do ${APP.name}</b><div class="muted small">${instEvt?'Peça mais rápido, direto da tela inicial.':'No Safari, toque em <b>Compartilhar</b> ⬆️ e depois em <b>Adicionar à Tela de Início</b>.'}</div></div>${instEvt?'<button class="btn btn-p btn-sm" id="instGo">Instalar</button>':''}<button class="x" aria-label="Fechar">×</button>`;
+  d.querySelector('.x').onclick=()=>{localStorage.setItem('bairro_inst_x','1');d.remove()};
+  const b=d.querySelector('#instGo');if(b)b.onclick=async()=>{instEvt.prompt();await instEvt.userChoice;instEvt=null;d.remove()};
+  document.body.appendChild(d);
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;setTimeout(instBanner,4000)});
+window.addEventListener('appinstalled',()=>{document.querySelector('.inst')?.remove();toast('📲 App instalado!')});
+if(isIOS)setTimeout(instBanner,6000);
+</script>
+</body>
+</html>
